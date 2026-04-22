@@ -1,0 +1,144 @@
+/root/cuda12.9.bashrc
+/root/custom.bashrc
+Now using node v12.18.3 (npm v6.14.6)
+/root/cuda12.9.bashrc
+/root/custom.bashrc
+Now using node v12.18.3 (npm v6.14.6)
+========================================
+ AFSPO 多模型实验
+ Master: 28.48.54.169  Slave: 28.48.52.49
+ 输出: /group/40000/hakanli/AgentTraining/GFPO改进/outputs/20260416_195904
+========================================
+==============================
+>>> Step 1: 启动 Ray 集群
+  Master: 28.48.54.169
+  Slave:  28.48.52.49
+  Ray Port: 6379  Dashboard: 8265
+==============================
+>>> 清理各节点残留进程和显存...
+0, 0 MiB, 97284 MiB
+1, 0 MiB, 97284 MiB
+2, 0 MiB, 97284 MiB
+3, 3 MiB, 97281 MiB
+4, 3 MiB, 97281 MiB
+5, 3 MiB, 97281 MiB
+6, 3 MiB, 97281 MiB
+7, 3 MiB, 97281 MiB
+  节点 28.48.54.169 清理完成
+0, 0 MiB, 97508 MiB
+1, 0 MiB, 97508 MiB
+2, 0 MiB, 97284 MiB
+3, 0 MiB, 97284 MiB
+4, 0 MiB, 97284 MiB
+5, 0 MiB, 97284 MiB
+6, 0 MiB, 97284 MiB
+7, 0 MiB, 97284 MiB
+  节点 28.48.52.49 清理完成
+>>> 所有节点清理完成，等待 3 秒...
+2026-04-16 19:59:16,586	INFO usage_lib.py:473 -- Usage stats collection is enabled by default without user confirmation because this terminal is detected to be non-interactive. To disable this, add `--disable-usage-stats` to the command that starts the cluster, or run the following command: `ray disable-usage-stats` before starting the cluster. See https://docs.ray.io/en/master/cluster/usage-stats.html for more details.
+2026-04-16 19:59:16,586	INFO scripts.py:936 -- Local node IP: 28.48.54.169
+2026-04-16 19:59:23,288	SUCC scripts.py:975 -- --------------------
+2026-04-16 19:59:23,288	SUCC scripts.py:976 -- Ray runtime started.
+2026-04-16 19:59:23,289	SUCC scripts.py:977 -- --------------------
+2026-04-16 19:59:23,289	INFO scripts.py:979 -- Next steps
+2026-04-16 19:59:23,289	INFO scripts.py:982 -- To add another node to this Ray cluster, run
+2026-04-16 19:59:23,289	INFO scripts.py:985 --   ray start --address='28.48.54.169:6379'
+2026-04-16 19:59:23,290	INFO scripts.py:996 -- To connect to this Ray cluster:
+2026-04-16 19:59:23,290	INFO scripts.py:998 -- import ray
+2026-04-16 19:59:23,290	INFO scripts.py:999 -- ray.init()
+2026-04-16 19:59:23,290	INFO scripts.py:1013 -- To submit a Ray job using the Ray Jobs CLI:
+2026-04-16 19:59:23,290	INFO scripts.py:1014 --   RAY_API_SERVER_ADDRESS='http://127.0.0.1:8265' ray job submit --working-dir . -- python my_script.py
+2026-04-16 19:59:23,291	INFO scripts.py:1023 -- See https://docs.ray.io/en/latest/cluster/running-applications/job-submission/index.html 
+2026-04-16 19:59:23,291	INFO scripts.py:1027 -- for more information on submitting Ray jobs to the Ray cluster.
+2026-04-16 19:59:23,291	INFO scripts.py:1032 -- To terminate the Ray runtime, run
+2026-04-16 19:59:23,291	INFO scripts.py:1033 --   ray stop
+2026-04-16 19:59:23,291	INFO scripts.py:1036 -- To view the status of the cluster, use
+2026-04-16 19:59:23,291	INFO scripts.py:1037 --   ray status
+2026-04-16 19:59:23,291	INFO scripts.py:1041 -- To monitor and debug Ray, view the dashboard at 
+2026-04-16 19:59:23,291	INFO scripts.py:1042 --   127.0.0.1:8265
+2026-04-16 19:59:23,291	INFO scripts.py:1049 -- If connection to the dashboard fails, check your firewall settings and network configuration.
+2026-04-16 19:59:23,292	INFO scripts.py:1155 -- --block
+2026-04-16 19:59:23,292	INFO scripts.py:1156 -- This command will now block forever until terminated by a signal.
+2026-04-16 19:59:23,292	INFO scripts.py:1159 -- Running subprocesses are monitored and a message will be printed if any of them terminate unexpectedly. Subprocesses exit with SIGTERM will be treated as graceful, thus NOT reported.
+2026-04-16 19:59:23,292	INFO scripts.py:1164 -- Process exit logs will be saved to: /tmp/ray/session_2026-04-16_19-59-16_592321_1683019/logs/ray_process_exit.log
+>>> 启动 Slave: 28.48.52.49...
+/root/cuda12.9.bashrc
+/root/custom.bashrc
+Now using node v12.18.3 (npm v6.14.6)
+2026-04-16 19:59:27,897	INFO scripts.py:1124 -- Local node IP: 28.48.52.49
+2026-04-16 19:59:30,269	SUCC scripts.py:1140 -- --------------------
+2026-04-16 19:59:30,270	SUCC scripts.py:1141 -- Ray runtime started.
+2026-04-16 19:59:30,270	SUCC scripts.py:1142 -- --------------------
+2026-04-16 19:59:30,270	INFO scripts.py:1144 -- To terminate the Ray runtime, run
+2026-04-16 19:59:30,270	INFO scripts.py:1145 --   ray stop
+2026-04-16 19:59:30,270	INFO scripts.py:1155 -- --block
+2026-04-16 19:59:30,270	INFO scripts.py:1156 -- This command will now block forever until terminated by a signal.
+2026-04-16 19:59:30,270	INFO scripts.py:1159 -- Running subprocesses are monitored and a message will be printed if any of them terminate unexpectedly. Subprocesses exit with SIGTERM will be treated as graceful, thus NOT reported.
+2026-04-16 19:59:30,270	INFO scripts.py:1164 -- Process exit logs will be saved to: /tmp/ray/session_2026-04-16_19-59-16_592321_1683019/logs/ray_process_exit.log
+>>> 等待 Ray dashboard 就绪 (port 8265)...
+✅ Ray dashboard 已就绪 (尝试 1 次)
+>>> 验证 Ray 集群状态...
+======== Autoscaler status: 2026-04-16 19:59:40.004429 ========
+Node status
+---------------------------------------------------------------
+Active:
+ 1 node_3ed2d41436d63956b50bd76a9c09df149a7e16f1e367caf090d5a2a3
+ 1 node_6c177ff40aa62fbc50d6059db1c68c82004109fa76720563f0569fcc
+Pending:
+ (no pending nodes)
+Recent failures:
+ (no failures)
+
+Resources
+---------------------------------------------------------------
+Total Usage:
+ 0.0/128.0 CPU
+ 0.0/16.0 GPU
+ 0B/3.99TiB memory
+ 0B/372.53GiB object_store_memory
+
+From request_resources:
+ (none)
+Pending Demands:
+ (no resource demands)
+✅ Ray 集群启动完成
+
+========================================
+ 开始实验: Qwen3.5-9B
+========================================
+>>> 提交: [9b] B1_GRPO
+    模型: /apdcephfs_sgmy/share_303999818/hunyuan/common/Qwen/Qwen3.5-9B
+    config=ppo_trainer, TP=1, PP=1, GBS=64
+  ✅ 已提交: 9b_B1_GRPO  (Job: raysubmit_TcvDwHcpnRsNi3pG)
+  ⏳ 等待完成 (每 2 分钟检查一次)...
+  [20:00:00] 9b_B1_GRPO: 
+  [20:02:01] 9b_B1_GRPO: RUNNING
+  [20:04:02] 9b_B1_GRPO: RUNNING
+  [20:06:03] 9b_B1_GRPO: RUNNING
+  [20:08:04] 9b_B1_GRPO: 
+  [20:10:05] 9b_B1_GRPO: 
+  [20:12:06] 9b_B1_GRPO: 
+  [20:14:07] 9b_B1_GRPO: 
+  [20:16:08] 9b_B1_GRPO: 
+  [20:18:09] 9b_B1_GRPO: 
+  [20:20:10] 9b_B1_GRPO: 
+/group/40000/hakanli/AgentTraining/GFPO改进/scripts/run_afspo_experiments.sh: line 212: 1683019 Killed                  ray start --head --port=${RAY_PORT} --dashboard-port=${RAY_DASHBOARD_PORT} --num-cpus=64 --num-gpus=8 --block
+/group/40000/hakanli/AgentTraining/GFPO改进/scripts/run_afspo_experiments.sh: line 212: 1685816 Killed                  ssh -o StrictHostKeyChecking=no ${SLAVE_IP} "source ~/.bashrc && conda activate ms &&          ray start --address=${MASTER_IP}:${RAY_PORT}                    --num-cpus=64 --num-gpus=8 --block"
+  [20:22:11] 9b_B1_GRPO: 
+  [20:24:12] 9b_B1_GRPO: 
+  [20:26:13] 9b_B1_GRPO: 
+  [20:28:14] 9b_B1_GRPO: 
+  [20:30:15] 9b_B1_GRPO: 
+  [20:32:16] 9b_B1_GRPO: 
+  [20:34:17] 9b_B1_GRPO: 
+  [20:36:18] 9b_B1_GRPO: 
+  [20:38:19] 9b_B1_GRPO: 
+  [20:40:20] 9b_B1_GRPO: 
+  [20:42:21] 9b_B1_GRPO: 
+  [20:44:22] 9b_B1_GRPO: 
+  [20:46:23] 9b_B1_GRPO: 
+  [20:48:24] 9b_B1_GRPO: 
+  [20:50:25] 9b_B1_GRPO: 
+  [20:52:26] 9b_B1_GRPO: 
+  [20:54:28] 9b_B1_GRPO: 
+  [20:56:29] 9b_B1_GRPO: 

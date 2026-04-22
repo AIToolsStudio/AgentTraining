@@ -1,0 +1,44 @@
+{
+  "iteration": 1,
+  "axis_scores": {
+    "scientific_depth": {
+      "score": 71,
+      "justification": "The addition of Fisher LDA regularization detail (epsilon=1e-3 for d=4096) addresses the key technical gap. The explicit definition of distilled vs. dynamic inference modes in the method section significantly clarifies the theoretical contribution. The paper now provides a complete formal treatment of all methods."
+    },
+    "technical_execution": {
+      "score": 74,
+      "justification": "The capability score footnote in Table 2 is a pragmatic resolution to the missing data issue, and the footnote is transparent about the limitation. The average row in Table 4 makes the dynamic mode results easier to interpret at a glance. Still no statistical significance testing, but single-run results are common in this line of work."
+    },
+    "logical_flow": {
+      "score": 70,
+      "justification": "The distilled/dynamic distinction is now formally defined in Section 3.3 with clear prose, significantly improving the logical flow from method to experiment. The paper now reads coherently from the formulation through the two inference modes to the per-category dynamic analysis."
+    },
+    "writing_clarity": {
+      "score": 68,
+      "justification": "The explicit terminological convention note in the abstract ('we use directional ablation as the canonical term') resolves the consistency issue. Writing is clear and professional throughout. The added clarity on inference modes removes a key source of reader confusion."
+    },
+    "evidence_presentation": {
+      "score": 72,
+      "justification": "Table 4 now has an average row showing the dynamic mode advantage clearly (0.056 vs. 0.030 average refusal rate). The Table 2 footnote is transparent about the capability evaluation scope. All six figures are properly referenced and described accurately."
+    },
+    "academic_style": {
+      "score": 69,
+      "justification": "The paper maintains high academic standards. All required citations are present. Ethics statement and limitations remain well-written. The terminological convention note adds professional clarity."
+    }
+  },
+  "overall_score": 70.7,
+  "strengths": [
+    "Fisher LDA regularization now specified (epsilon=1e-3), improving reproducibility",
+    "Distilled vs. dynamic inference modes clearly defined in method section",
+    "Average row in Table 4 makes dynamic analysis interpretation easier",
+    "Terminological convention established explicitly in abstract",
+    "All reviewer questions from iter0 are substantively addressed"
+  ],
+  "weaknesses": [
+    "Statistical significance testing still absent—single-run results",
+    "The paper would benefit from a brief analysis of the inductive bias advantage of constraining v to semantic embedding space vs. direct gradient on arbitrary v"
+  ],
+  "questions": [
+    "The improvement of CoCoOp-distilled over direct_v_optim (both optimizing the same objective) deserves more discussion—what is the inductive bias benefit of the semantic embedding space constraint?"
+  ]
+}

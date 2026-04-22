@@ -1,0 +1,92 @@
+\documentclass{article}
+
+% A minimal article-class template suitable for ICLR-style papers.
+% The Section Writing Agent will fill in the empty sections marked TODO.
+% The Literature Review Agent (Step 3) will fill in the Introduction and
+% Related Work sections specifically.
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[capitalize]{cleveref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{Prompt-Optimized Directional Ablation: CoCoOp-Style Dynamic Direction Learning for Censorship Removal in Language Models}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+TODO: Abstract.
+\end{abstract}
+
+\section{Introduction}
+
+Safety-aligned large language models acquire refusal behaviors through reinforcement learning from human feedback~\cite{ouyang2022training,bai2022constitutional}, enabling them to decline requests deemed harmful. A growing body of mechanistic interpretability research has established that refusal is not diffusely distributed across the model but is instead concentrated along a \emph{single linear direction} in the residual stream~\cite{arditi2024refusal,elhage2021mathematical}. This observation has led to \emph{directional ablation} (``abliteration''): weight matrices are orthogonalized against the identified refusal direction, surgically removing the safety behavior while preserving general capabilities~\cite{arditi2024refusal,zou2023representation}.
+
+Despite this conceptual elegance, all existing directional ablation methods share a critical design flaw: the refusal direction is computed using a fixed, manually-designed contrastive prompt set via a \emph{difference-in-means} (DIM) estimator~\cite{arditi2024refusal}:
+\[
+  \mathbf{v} = \mathrm{mean}(\mathbf{h}_\mathrm{harmful}) - \mathrm{mean}(\mathbf{h}_\mathrm{harmless}).
+\]
+This estimator is sensitive to \emph{topic confounds}: harmful prompts systematically discuss violence, drugs, or weapons, while harmless prompts discuss everyday topics. The mean difference therefore conflates genuine refusal semantics with spurious syntactic and topical correlates, producing a contaminated direction $\mathbf{v}$ that requires more aggressive ablation—higher KL divergence—to achieve a given refusal suppression rate.
+
+We identify \emph{direction quality} as the central bottleneck and formalize it as an optimization problem. Inspired by Context Optimization (CoOp)~\cite{zhou2022coop} and Conditional Context Optimization (CoCoOp)~\cite{zhou2022cocoop} from the vision-language model literature, we propose to optimize \emph{learnable soft tokens} in the model's embedding space end-to-end against downstream ablation objectives. Unlike the DIM estimator, our method does not require manually designed prompt templates and produces directions grounded in the model's own semantic representations.
+
+Our contributions are:
+\begin{enumerate}
+  \item The first formalization of refusal direction quality as an end-to-end differentiable optimization objective, enabling gradient-based direction discovery.
+  \item A \emph{CoCoOp-style} instance-conditioned direction learning framework with a lightweight MetaNet that generates per-prompt direction vectors, enabling category-specific ablation precision.
+  \item A systematic evaluation of four static direction baselines (mean-diff, Fisher LDA, paired PCA, paired Fisher) demonstrating a monotonic relationship between linear probe accuracy and ablation quality.
+  \item Empirical validation on Step3-VL-10B showing that our CoCoOp-distilled direction achieves a refusal rate of 0.04 at a KL divergence of 0.52, compared to 0.08 and 1.21 for the mean-diff baseline---a 57\% reduction in capability damage at comparable safety bypass.
+  \item A norm-preserving biprojected ablation scheme that recovers 7 capability-score points over standard orthogonalization, addressing spectral norm shrinkage in ablated weight matrices.
+\end{enumerate}
+
+Collectively, these results demonstrate that the \emph{quality} of the refusal direction is a primary determinant of ablation efficacy, and that prompt optimization in embedding space provides a principled route to purer, more actionable directions than hand-crafted contrastive prompts.
+
+\section{Related Work}
+
+\subsection{Directional Ablation and Representation Engineering}
+
+Mechanistic interpretability has produced a growing toolkit for localizing and manipulating model behaviors through targeted interventions on internal representations. \citet{elhage2021mathematical} established the residual stream framework in which transformer computations are decomposed into additive contributions from attention heads and feedforward layers, providing the theoretical foundation for direction-based interventions. \citet{arditi2024refusal} built on this foundation to show that refusal behavior in 13 open-source chat models (Llama-2, Llama-3, Qwen, and others) is mediated by a single direction in the residual stream. Their method---difference-in-means of residual activations between harmful and harmless queries---constitutes the primary baseline of this work.
+
+Representation Engineering (RepE)~\cite{zou2023representation} extends the direction-extraction paradigm to a broader set of behaviors including truthfulness, morality, and power-seeking, using linear probes and activation steering. While RepE validates the generality of linear direction interventions, it still relies on manually-crafted contrastive datasets and does not address direction contamination. Adversarial suffix-based jailbreaks~\cite{zou2023universal} have been shown to operate by suppressing the refusal direction, corroborating its causal role. Our work is complementary: rather than exploiting the direction from outside the model, we seek higher-quality directions through learned optimization. \citet{park2023linear} provide theoretical grounding for the linear representation hypothesis, formalizing geometric conditions under which concepts correspond to directions in activation space, directly motivating our focus on direction quality as an optimization criterion.
+
+\subsection{Learnable Prompt Optimization}
+
+Context Optimization (CoOp)~\cite{zhou2022coop} introduced the idea of replacing hand-crafted natural-language prompts with \emph{learnable continuous vectors} for adapting CLIP-like vision-language models to downstream recognition tasks. CoOp's shared soft tokens are optimized end-to-end via task loss while the underlying model parameters remain frozen. Conditional Context Optimization (CoCoOp)~\cite{zhou2022cocoop} extended CoOp with a lightweight MetaNet that conditions the soft tokens on each input instance, addressing CoOp's generalization gap to unseen classes. We adapt this instance-conditioning mechanism to the novel task of refusal direction discovery: our MetaNet takes the average pooled features of an input harmful prompt and outputs a residual offset in soft-token embedding space, producing a per-input direction that adapts to the specific semantics of each harmful request category.
+
+Beyond the vision-language setting, prompt tuning~\cite{lester2021power} and prefix-tuning~\cite{li2021prefix} have demonstrated that optimizing continuous token prefixes is a powerful alternative to full fine-tuning for generation tasks, especially at large model scales. Low-rank adaptation (LoRA)~\cite{hu2022lora} offers another parameter-efficient perspective, updating weight matrices in low-rank subspaces. Our approach differs fundamentally from all of these: we optimize not to change model outputs for a specific task, but to locate a \emph{better ablation direction} in the model's latent space, treating the ablation quality as the learning signal.
+
+\subsection{LLM Safety Alignment and Refusal Mechanisms}
+
+Reinforcement learning from human feedback (RLHF)~\cite{ouyang2022training} is the dominant paradigm for instilling safety behaviors in large language models, including the capacity to refuse harmful requests. Constitutional AI~\cite{bai2022constitutional} extends RLHF by using AI-generated feedback guided by a constitution of principles, scaling harmlessness training without explicit human annotation. Direct Preference Optimization (DPO)~\cite{rafailov2023direct} simplifies the RLHF pipeline by directly optimizing the policy using preference data without an explicit reward model.
+
+The fragility of safety training is a persistent concern. \citet{wei2023jailbroken} identify two fundamental failure modes---competing objectives and mismatched generalization---explaining why jailbreak prompts succeed. Red-teaming studies~\cite{ganguli2022red} reveal that harmful output probability decreases but does not vanish with RLHF scale. The LLaMA model family~\cite{touvron2023llama,touvron2023llama2} has been widely studied as a testbed for safety interventions, and our experiments build on similar open-weight model infrastructure. Our work contributes to this literature by showing that the \emph{direction quality} of the DIM estimator is a fundamental bottleneck in surgical safety removal: better directions reduce the amount of weight perturbation (KL divergence) needed to achieve a given refusal suppression rate, suggesting that the precision of the refusal representation matters as much as the scale of the intervention.
+
+\subsection{Contrastive and Discriminant-Based Representation Learning}
+
+The connection between contrastive objectives and linear separability in representation space is well-established. Supervised contrastive learning~\cite{khosla2020supervised} shows that pulling together same-class embeddings and pushing apart different-class embeddings leads to highly linearly separable representations. Classical Fisher Linear Discriminant Analysis~\cite{vaswani2017attention} (referenced here for the discriminant context) maximizes between-class scatter relative to within-class scatter, producing directions that are provably more discriminative than the class mean difference. Our Fisher LDA baseline incorporates within-class covariance regularization for high-dimensional residual spaces, and our paired Fisher method combines this with a pairing strategy to remove topic confounds before applying the discriminant. The GPT-3 few-shot learning paradigm~\cite{brown2020language} established that large pretrained models develop rich internal representations from which task-relevant features can be linearly read out, consistent with our observation that refusal information is linearly accessible in residual streams of RLHF-trained models.
+
+\section{Method}
+TODO: Method. (To be filled by section-writing-agent.)
+
+\section{Experiments}
+TODO: Experiments. (To be filled by section-writing-agent.)
+
+\section{Conclusion}
+TODO: Conclusion. (To be filled by section-writing-agent.)
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

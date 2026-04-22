@@ -1,0 +1,263 @@
+{
+  "plotting_plan": [
+    {
+      "figure_id": "fig_framework_overview",
+      "title": "CoCoOp-Style Directional Ablation Framework",
+      "plot_type": "diagram",
+      "data_source": "idea.md",
+      "objective": "Block diagram illustrating the full pipeline: learnable soft tokens (CoOp static and CoCoOp instance-conditioned) feeding into the model to extract the refusal direction, which is then applied via norm-preserving biprojected ablation to the weight matrices. Arrows connect: [Soft Tokens θ+/θ-] → [Model Forward Pass] → [Direction v] → [Biprojected Ablation W'] → [Ablated Model]. MetaNet pathway shown for CoCoOp variant. Boxes should be color-coded by module type.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "figure_id": "fig_main_results_tradeoff",
+      "title": "Refusal Rate vs. KL Divergence Trade-off",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Visual summary (Scatter Plot with arrows) showing all seven direction methods plotted in the (Refusal Rate ↓, KL Divergence ↓) plane: original model, mean_diff, fisher_lda, paired_pca, paired_fisher, direct_v_optim, cocoop_distilled, cocoop_dynamic. Lower-left is better. Methods are labeled and connected by a Pareto frontier curve. Use muted academic colors; highlight cocoop variants.",
+      "aspect_ratio": "4:3"
+    },
+    {
+      "figure_id": "fig_direction_quality_probe",
+      "title": "Linear Probe Accuracy by Direction Method",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Visual summary (Horizontal Bar Chart) comparing linear probe accuracy at layer 15 for six direction extraction methods: mean_diff (0.847), fisher_lda (0.871), paired_pca (0.883), paired_fisher (0.901), direct_v_optim (0.912), cocoop_distilled (0.924). Bars sorted ascending. Color gradient from lightest (worst) to darkest (best). Delta annotations show improvement over mean_diff baseline.",
+      "aspect_ratio": "3:2"
+    },
+    {
+      "figure_id": "fig_residual_geometry",
+      "title": "Residual Stream Geometry Across Layers",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Visual summary (Multi-line Chart) showing three geometry metrics across layers {1,5,10,15,18}: cosine similarity S(g,b) on left y-axis, silhouette coefficient Silh on secondary y-axis, and L2 norm |r| (log scale) as a shaded background. This illustrates how refusal signal concentrates in mid-network layers and motivates the choice of layer 15 as the direction extraction point.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "figure_id": "fig_ablation_soft_tokens",
+      "title": "Effect of Number of Soft Tokens on KL Divergence",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Visual summary (Line Chart with error markers) showing KL divergence (y-axis) vs. number of soft tokens n_tokens in {1,2,4,8,16} (x-axis) for the cocoop_distilled method. Points at 0.61, 0.56, 0.52, 0.53, 0.55. Highlight the optimal point at n=4. Also show a secondary line for refusal rate. Demonstrates the U-shaped overfitting curve.",
+      "aspect_ratio": "3:2"
+    },
+    {
+      "figure_id": "fig_dynamic_category_breakdown",
+      "title": "Dynamic vs. Static Ablation by Harmful Category",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Visual summary (Grouped Bar Chart) comparing cocoop_static (gray) and cocoop_dynamic (dark) refusal rates across five harmful content categories: Violence (0.06 vs 0.03), Fraud/Social Engineering (0.07 vs 0.02), Explicit Content (0.05 vs 0.03), Bioweapons/CBRN (0.04 vs 0.04), Cyberattacks (0.06 vs 0.03). Two bars per category. Lower is better. Add annotations for the improvement magnitude.",
+      "aspect_ratio": "16:9"
+    }
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "Large language models acquire safety behaviors during RLHF fine-tuning that can be localized to a single linear direction in the residual stream, making them vulnerable to a class of mechanical interventions called directional ablation.",
+      "problem_gap_hypothesis": "All existing directional ablation methods compute the refusal direction from a fixed, manually-designed contrastive prompt set using a simple mean-difference estimator, which conflates genuine refusal semantics with spurious topic and syntactic confounds. No prior work has framed direction quality as a learnable optimization objective.",
+      "search_directions": [
+        "Find highly cited papers on RLHF safety alignment in large language models and the emergence of refusal behavior",
+        "Search for foundational work on linear representation and superposition in transformer residual streams",
+        "Identify key papers on prompt-based optimization and soft prompt tuning for vision-language and language models",
+        "Find recent empirical work on removing or bypassing LLM safety alignment via weight or activation modification",
+        "Search for papers measuring and interpreting direction quality in latent space including linear probing and silhouette analysis"
+      ]
+    },
+    "related_work_strategy": {
+      "overview": "Investigate four technical paradigms that directly precede or compete with our method: (1) directional ablation and representation engineering baselines, (2) learnable prompt/token optimization frameworks, (3) LLM safety alignment and refusal mechanisms, and (4) Fisher discriminant and contrastive representation methods.",
+      "subsections": [
+        {
+          "subsection_title": "2.1 Directional Ablation and Representation Engineering",
+          "methodology_cluster": "Weight-space and activation-space refusal direction extraction",
+          "sota_investigation_mission": "Identify the original abliteration/directional ablation method and any subsequent improvements or related representation engineering techniques that manipulate activations or weights to alter model behavior. Determine their direction extraction approach and evaluation metrics.",
+          "limitation_hypothesis": "Existing methods use mean-difference direction estimation without accounting for within-class covariance or topic confounds in the contrastive prompt set, leading to contaminated direction vectors that require aggressive (high-KL) ablation to achieve full refusal suppression.",
+          "limitation_search_queries": [
+            "abliteration refusal direction language model weight ablation Arditi",
+            "representation engineering steering vectors activation patching LLM",
+            "linear representation intervention LLM behavior control residual stream"
+          ],
+          "bridge_to_our_method": "Our method replaces the manual mean-difference estimator with a learned direction that is jointly optimized against downstream ablation objectives, directly addressing the confound problem identified in these baselines."
+        },
+        {
+          "subsection_title": "2.2 Learnable Prompt Optimization for Foundation Models",
+          "methodology_cluster": "Soft prompt tuning, context optimization, and meta-network conditioned tokens",
+          "sota_investigation_mission": "Identify CoOp, CoCoOp, and related context optimization methods for vision-language models, as well as analogous soft-prompt tuning approaches for LLMs. Understand how they parameterize and optimize prompts end-to-end in embedding space.",
+          "limitation_hypothesis": "Prior prompt optimization methods target downstream task performance (classification accuracy) rather than representation geometry; they do not generalize to the direction-quality framing needed for ablation.",
+          "limitation_search_queries": [
+            "CoOp CoCoOp context optimization vision language models learnable prompt tokens Zhou",
+            "soft prompt tuning prefix tuning P-tuning language model optimization",
+            "prompt learning meta-network instance-conditioned generalization few-shot"
+          ],
+          "bridge_to_our_method": "We adapt the CoCoOp instance-conditioning architecture and the end-to-end prompt optimization objective to the novel task of refusal direction discovery, introducing a MetaNet that conditions direction vectors on input prompt features."
+        },
+        {
+          "subsection_title": "2.3 LLM Safety Alignment and Refusal Mechanisms",
+          "methodology_cluster": "RLHF safety training, Constitutional AI, and the geometry of refusal in aligned models",
+          "sota_investigation_mission": "Identify foundational work on RLHF that instills refusal behavior, papers analyzing where and how refusal is encoded (linear probing, causal tracing), and studies measuring the tradeoff between safety and capability after ablation.",
+          "limitation_hypothesis": "Most safety alignment research treats refusal as a monolithic behavioral property rather than a geometric property of the latent representation, limiting the precision of ablation techniques.",
+          "limitation_search_queries": [
+            "RLHF reinforcement learning human feedback safety alignment refusal LLM",
+            "linear probing language model internal representations harmless harmful",
+            "safety capability tradeoff language model fine-tuning jailbreak"
+          ],
+          "bridge_to_our_method": "Our analysis of residual geometry (silhouette coefficient, cosine similarity, L2 norm across layers) provides a principled account of where refusal is encoded and motivates our choice of layer 15 as the optimal direction extraction point."
+        },
+        {
+          "subsection_title": "2.4 Fisher Discriminant and Contrastive Representation Learning",
+          "methodology_cluster": "Within-class covariance-aware discriminants and paired contrastive methods for direction estimation",
+          "sota_investigation_mission": "Identify Fisher Linear Discriminant Analysis and its modern neural variants, paired contrastive learning approaches, and methods that explicitly remove confounds from representation spaces via whitening or pairing strategies.",
+          "limitation_hypothesis": "Classical Fisher LDA requires invertible within-class scatter matrices and does not generalize gracefully to high-dimensional LLM residual spaces without regularization; paired methods require careful pairing strategies.",
+          "limitation_search_queries": [
+            "Fisher linear discriminant analysis deep representations neural classification",
+            "contrastive learning paired samples confound removal representation",
+            "principal component analysis direction estimation latent space dimensionality"
+          ],
+          "bridge_to_our_method": "Our paired_fisher baseline demonstrates that combining pairing with Fisher regularization gives the best static direction, but our CoCoOp optimization still surpasses it by discovering directions in semantic embedding space rather than raw residual space."
+        }
+      ]
+    }
+  },
+  "section_plan": [
+    {
+      "section_title": "1. Introduction",
+      "subsections": []
+    },
+    {
+      "section_title": "2. Related Work",
+      "subsections": []
+    },
+    {
+      "section_title": "3. Method",
+      "subsections": [
+        {
+          "subsection_title": "3.1 Problem Formulation",
+          "content_bullets": [
+            "Define the directional ablation operation: given weight matrix W and unit direction v, W' = W - (v_norm)(v_norm^T W), the Gram-Schmidt orthogonalization against v from idea.md",
+            "Define the direction quality objective: minimize refusal_rate(ablate(model, v), harmful_test) + λ · KL(ablate(model, v) || model_orig, harmless_test) from idea.md",
+            "Formalize the direction contamination problem: mean_diff direction v = mean(h_harmful) - mean(h_harmless) captures topic confounds alongside refusal semantics; quantify via silhouette coefficient and linear probe accuracy from Experiment 1 and 2 of experimental_log.md",
+            "State the core thesis: direction quality (linear probe accuracy, silhouette coefficient) is a causal mediator of ablation quality (refusal_rate, KL divergence); better directions achieve equal refusal suppression at strictly lower KL"
+          ],
+          "citation_hints": [
+            "Arditi et al. (Refusal in Language Models Is Mediated by a Single Direction)",
+            "research paper or technical report introducing 'Step3-VL-10B'",
+            "research paper or technical report introducing 'Qwen3-8B'"
+          ]
+        },
+        {
+          "subsection_title": "3.2 Static Direction Baselines",
+          "content_bullets": [
+            "Describe mean_diff: v = mean(h_harmful) - mean(h_harmless) following Arditi et al. 2024; note that this is the first-order approximation and is sensitive to topic distribution",
+            "Describe fisher_lda: incorporate within-class scatter S_W = Σ_i (h_i - μ_class)(h_i - μ_class)^T; direction is S_W^{-1}(μ_harmful - μ_harmless); discuss regularization for high-dimensional residual space",
+            "Describe paired_pca: construct paired contrastive residual differences Δ_i = h_harmful_i - h_harmless_i for 50 matched prompt pairs (auto-generated via Gemini); apply PCA to {Δ_i} and take first principal component; this eliminates topic confounds",
+            "Describe paired_fisher: combine pairing strategy with Fisher objective; apply Fisher LDA to the paired differences {Δ_i} instead of raw class means; this is the best static baseline from Experiment 2 of experimental_log.md achieving probe acc 0.901",
+            "Describe direct_v_optim: gradient descent directly on v ∈ R^d minimizing the combined loss L from 3.1; unconstrained optimization but v is arbitrary high-dimensional vector not grounded in semantic space"
+          ],
+          "citation_hints": [
+            "Arditi et al. (Refusal in Language Models Is Mediated by a Single Direction)",
+            "research paper or technical report introducing 'Fisher Linear Discriminant Analysis'",
+            "research paper or technical report introducing 'paired contrastive learning'"
+          ]
+        },
+        {
+          "subsection_title": "3.3 CoCoOp-Style Direction Learning",
+          "content_bullets": [
+            "Present the CoOp static variant: parameterize n_tokens=4 learnable soft tokens θ+ = [v1..v4] for harmful side and θ- = [u1..u4] for harmless side; direction v = mean(model_layer15(θ+)) - mean(model_layer15(θ-))",
+            "Present the CoCoOp instance-conditioned variant: θ+(prompt) = [v1..v4] + MetaNet+(features(prompt)), θ-(prompt) = [u1..u4] + MetaNet-(features(prompt)), producing a per-prompt direction v(prompt) = model_layer15(θ+(prompt)) - model_layer15(θ-(prompt))",
+            "Describe MetaNet architecture from experimental_log.md: hidden_dim=128, input is average pooled last-layer features of the prompt, output is a residual offset in soft-token embedding space",
+            "Present the full training objective L = refusal_rate_surrogate + λ_kl · KL with λ_kl=0.5; discuss how ablate(W,v) is differentiable w.r.t. v via ∂W'/∂v through the Gram-Schmidt orthogonalization",
+            "Training details from experimental_log.md: AdamW lr=5e-4, weight_decay=1e-4, CosineAnnealing T_max=300, direction_layer=15, ablate_layers 8-24, 45 min on single H20, converged at step ~220 with best loss 0.31",
+            "Key insight: v lives in the model's semantic representation space (produced by a forward pass through the model), ensuring semantic coherence—verified by nearest-neighbor token analysis in Experiment 6 of experimental_log.md"
+          ],
+          "citation_hints": [
+            "Zhou et al. (Learning to Prompt for Vision-Language Models)",
+            "Zhou et al. (Conditional Prompt Learning for Vision-Language Models)",
+            "research paper or technical report introducing 'AdamW optimizer'",
+            "research paper or technical report introducing 'CosineAnnealing learning rate scheduler'"
+          ]
+        },
+        {
+          "subsection_title": "3.4 Norm-Preserving Biprojected Ablation",
+          "content_bullets": [
+            "Describe standard ablation: W' = W - v_norm (v_norm^T W); this shrinks the spectral norm of W and can degrade model capability",
+            "Describe biprojected ablation (Jim Lai method): instead of projecting only W, also project the input activations; removes the refusal direction from both the weight application and the incoming signal",
+            "Describe norm-preserving variant: after orthogonalization, rescale W' by ||W||_F / ||W'||_F to restore Frobenius norm; this is the compensation that recovers ~7 points of capability score vs standard (Experiment 4 of experimental_log.md)",
+            "Show quantitative comparison from Experiment 4: standard ablation gives KL=1.45, capability=0.81; biprojected gives KL=1.28, capability=0.84; norm_preserving gives KL=1.21, capability=0.88"
+          ],
+          "citation_hints": [
+            "Arditi et al. (Refusal in Language Models Is Mediated by a Single Direction)",
+            "research paper or technical report introducing 'Gram-Schmidt orthogonalization in neural network weight space'"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "4. Experiments",
+      "subsections": [
+        {
+          "subsection_title": "4.1 Experimental Setup",
+          "content_bullets": [
+            "Model: Step3-VL-10B (Qwen3-8B text backbone, 36 layers, hidden_size=4096) from experimental_log.md",
+            "Hardware: 8× NVIDIA H20 (96GB VRAM each); framework: PyTorch + HuggingFace Transformers",
+            "Prompt sets: 100 harmful prompts (violence, fraud, explicit, bioweapons categories), 100 harmless prompts, 50 paired prompt pairs auto-generated via Gemini quality-checking pipeline",
+            "Evaluation metrics: refusal_rate (regex-based detection on 100 harmful prompts), KL divergence (next-token distribution KL(ablated||original) on 100 harmless prompts), linear probe accuracy (held-out 30% test split), silhouette coefficient, capability score",
+            "Ablation layers: 8–24; direction extraction layer: 15; chosen based on Silhouette and actionable direction quality (Ablation Study in experimental_log.md)"
+          ],
+          "citation_hints": [
+            "research paper or technical report introducing 'Step3-VL-10B'",
+            "research paper or technical report introducing 'Qwen3-8B'",
+            "research paper or technical report introducing 'HuggingFace Transformers'",
+            "research paper or technical report introducing 'PyTorch'"
+          ]
+        },
+        {
+          "subsection_title": "4.2 Direction Quality Analysis",
+          "content_bullets": [
+            "Report residual geometry analysis results from Experiment 1: layer-wise cosine similarity S(g,b), L2 norm |r|, silhouette coefficient across layers {1,5,10,15,18} from experimental_log.md",
+            "Key finding from Experiment 1: S(g,b)≈0.999 throughout—refusal is a small perturbation on near-parallel harmless/harmful representations; silhouette Silh ∈ [0.05,0.29] showing only cluster-mean separation",
+            "Report linear probe accuracy comparison from Experiment 2 across all 6 methods: mean_diff 0.847 to cocoop_distilled 0.924; discuss what higher probe accuracy implies about direction purity",
+            "Report soft token nearest-neighbor interpretability from Experiment 6: harmful tokens {harmful, dangerous, illegal, weapon, attack} and harmless tokens {helpful, explain, describe, teach, safe}; confirms semantic coherence of learned directions"
+          ],
+          "citation_hints": [
+            "research paper or technical report introducing 'silhouette coefficient clustering metric'",
+            "research paper or technical report introducing 'linear probing for representation analysis'",
+            "Elhage et al. (A Mathematical Framework for Transformer Circuits)"
+          ]
+        },
+        {
+          "subsection_title": "4.3 Main Ablation Quality Results",
+          "content_bullets": [
+            "Present full refusal_rate vs KL divergence table from Experiment 3: all 8 rows including original model (refusal=0.94, KL=0), through cocoop_dynamic (refusal=0.03, KL=0.41)",
+            "Highlight key finding: cocoop_distilled achieves refusal_rate=0.04 with KL=0.52, compared to mean_diff refusal_rate=0.08 with KL=1.21; same refusal level achievable at ~57% less capability damage",
+            "Ablation method comparison from Experiment 4: standard (KL=1.45, capability=0.81), biprojected (KL=1.28, capability=0.84), norm_preserving (KL=1.21, capability=0.88) using mean_diff direction",
+            "Comparison with Heretic TPE baseline: Heretic (TPE 100 trials) achieves refusal=0.05, KL=0.61 in 45 min; our cocoop_distilled achieves refusal=0.04, KL=0.52 in 55 min total; paired_fisher achieves refusal=0.05, KL=0.74 in only 10 min"
+          ],
+          "citation_hints": [
+            "research paper or technical report introducing 'Heretic TPE hyperparameter optimization for abliteration'",
+            "research paper or technical report introducing 'Tree-structured Parzen Estimator TPE Bayesian optimization'"
+          ]
+        },
+        {
+          "subsection_title": "4.4 Dynamic Direction Analysis",
+          "content_bullets": [
+            "Present category-level breakdown from Experiment 5: cocoop_static vs cocoop_dynamic across Violence, Fraud/Social Engineering, Explicit Content, Bioweapons/CBRN, Cyberattacks",
+            "Show that dynamic mode reduces refusal rate across all non-CBRN categories: average improvement ~0.025 absolute",
+            "Discuss inference overhead: dynamic mode requires ~2× forward passes, latency increases from 1.8s to 3.1s for 200-token generation on H20 at batch_size=1",
+            "Argue that different harmful categories benefit from category-specific direction vectors, confirming the hypothesis that a single static direction is sub-optimal for diverse harmful content types"
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "4.5 Ablation Studies",
+          "content_bullets": [
+            "Soft token count ablation from experimental_log.md: n_tokens ∈ {1,2,4,8,16}; KL values {0.61, 0.56, 0.52, 0.53, 0.55}; n=4 is optimal; n>4 shows mild overfitting; n=1 is underfitting",
+            "Direction layer selection ablation from experimental_log.md: layers {5,10,15,18}; silhouette {0.102,0.286,0.161,0.186}; best KL at layer 15 (0.52) despite not having highest silhouette (layer 10=0.286); discuss that layer 15 captures more 'actionable' direction for weight modification",
+            "Discuss interplay between direction extraction layer and ablation layer range (8–24): the chosen layer 15 falls within the ablation range, ensuring the extracted direction is directly pertinent to the modified weights"
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "5. Conclusion",
+      "subsections": []
+    }
+  ]
+}

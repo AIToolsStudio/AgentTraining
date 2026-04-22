@@ -1,0 +1,126 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{deepseekr1,grpo,dapo}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{drgrpo}
+\citation{dapo}
+\citation{gfpo}
+\citation{gspo}
+\citation{rlhf}
+\citation{deepseekr1}
+\citation{openai_o1}
+\citation{kimik15}
+\citation{openr1}
+\citation{grpo}
+\citation{ppo}
+\citation{drgrpo}
+\citation{kimik15}
+\citation{dapo}
+\citation{dapo}
+\@writefile{toc}{\contentsline {paragraph}{Problem 1 --- Length exploitation.}{2}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Problem 2 --- Degenerate advantage groups.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Problem 3 --- Token-level clipping mismatch.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Contributions.}{2}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Reinforcement learning for LLM reasoning.}{2}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Group Relative Policy Optimisation (\textsc  {GRPO}{}).}{2}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Addressing length bias.}{2}{section*.7}\protected@file@percent }
+\citation{gspo}
+\citation{gfpo}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of \textsc  {AFSPO}{}. Responses are first filtered by token efficiency (Component\nobreakspace  {}1, \textsc  {GFPO}{}-TokenEff), then groups with zero advantage variance are resampled (Component\nobreakspace  {}2, \textsc  {DAPO}{}), and finally the policy is updated with sequence-level importance-weight clipping (Component\nobreakspace  {}3, \textsc  {GSPO}{}).}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:overview}{{1}{3}{Overview of \AFSPO {}. Responses are first filtered by token efficiency (Component~1, \GFPO {}-TokenEff), then groups with zero advantage variance are resampled (Component~2, \DAPO {}), and finally the policy is updated with sequence-level importance-weight clipping (Component~3, \GSPO {})}{figure.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Dynamic sampling.}{3}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Sequence-level policy optimisation.}{3}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Background}{3}{section.3}\protected@file@percent }
+\newlabel{sec:background}{{3}{3}{Background}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Group Relative Policy Optimisation}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:grpo-adv}{{1}{3}{Group Relative Policy Optimisation}{equation.3.1}{}}
+\newlabel{eq:grpo-loss}{{2}{3}{Group Relative Policy Optimisation}{equation.3.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Method: Adaptive Filtered Sequence Policy Optimisation}{3}{section.4}\protected@file@percent }
+\newlabel{sec:method}{{4}{3}{Method: Adaptive Filtered Sequence Policy Optimisation}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Component 1: GFPO Token-Efficiency Filtering}{3}{subsection.4.1}\protected@file@percent }
+\newlabel{eq:eff}{{3}{3}{Component 1: GFPO Token-Efficiency Filtering}{equation.4.3}{}}
+\citation{dapo}
+\citation{gspo}
+\citation{dapo}
+\citation{numina}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces AFSPO Training Step}}{4}{algorithm.1}\protected@file@percent }
+\newlabel{alg:afspo}{{1}{4}{Complete AFSPO Objective}{algorithm.1}{}}
+\newlabel{eq:filter}{{4}{4}{Component 1: GFPO Token-Efficiency Filtering}{equation.4.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Component 2: DAPO Dynamic Advantage Filtering}{4}{subsection.4.2}\protected@file@percent }
+\newlabel{eq:dapo}{{5}{4}{Component 2: DAPO Dynamic Advantage Filtering}{equation.4.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Component 3: GSPO Sequence-Level Clipping}{4}{subsection.4.3}\protected@file@percent }
+\newlabel{eq:seq-ratio}{{6}{4}{Component 3: GSPO Sequence-Level Clipping}{equation.4.6}{}}
+\newlabel{eq:gspo-loss}{{7}{4}{Component 3: GSPO Sequence-Level Clipping}{equation.4.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Complete AFSPO Objective}{4}{subsection.4.4}\protected@file@percent }
+\newlabel{eq:afspo}{{8}{4}{Complete AFSPO Objective}{equation.4.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experiments}{4}{section.5}\protected@file@percent }
+\newlabel{sec:experiments}{{5}{4}{Experiments}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Experimental Setup}{4}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Models.}{4}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Data.}{4}{section*.11}\protected@file@percent }
+\citation{verl}
+\citation{grpo}
+\citation{dapo}
+\citation{drgrpo}
+\citation{gspo}
+\citation{kimik15}
+\citation{gfpo}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces AIME 2024 Pass@1 (\%) across model scales. Best result per column is \textbf  {bolded}. \textcolor {red}{\textbf  {[TODO: Fill in actual numbers after experiments complete.]}}}}{5}{table.1}\protected@file@percent }
+\newlabel{tab:main}{{1}{5}{AIME 2024 Pass@1 (\%) across model scales. Best result per column is \textbf {bolded}. \TODO {Fill in actual numbers after experiments complete.}}{table.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Evaluation.}{5}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Hyperparameters.}{5}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Infrastructure.}{5}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Baselines.}{5}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Main Results}{5}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Token Efficiency Analysis}{5}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Ablation Study}{5}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:ablation}{{5.4}{5}{Ablation Study}{subsection.5.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Ablation on Qwen3.5-9B (AIME 2024 Pass@1). \textcolor {red}{\textbf  {[TODO: Fill in actual numbers.]}}}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:ablation}{{2}{5}{Ablation on Qwen3.5-9B (AIME 2024 Pass@1). \TODO {Fill in actual numbers.}}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces AIME 2024 Pass@1 (\%) as a function of model scale. \textsc  {AFSPO}{} consistently outperforms all baselines across all sizes, with the largest absolute gains at the 9B and 27B scales. \emph  {Note: numbers are illustrative placeholders pending experiments.}}}{6}{figure.2}\protected@file@percent }
+\newlabel{fig:scaling}{{2}{6}{AIME 2024 Pass@1 (\%) as a function of model scale. \AFSPO {} consistently outperforms all baselines across all sizes, with the largest absolute gains at the 9B and 27B scales. \emph {Note: numbers are illustrative placeholders pending experiments.}}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces (a) Token efficiency and (b) mean response length over training on Qwen3.5-9B. \textsc  {AFSPO}{} maintains higher token efficiency and avoids the length explosion seen in \textsc  {GRPO}{}.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:eff}{{3}{6}{(a) Token efficiency and (b) mean response length over training on Qwen3.5-9B. \AFSPO {} maintains higher token efficiency and avoids the length explosion seen in \GRPO {}}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Hyperparameter Sensitivity}{6}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{6}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{6}{Conclusion}{section.6}{}}
+\bibstyle{plainnat}
+\bibcite{ppo}{{1}{2017}{{Schulman et al.}}{{}}}
+\bibcite{grpo}{{2}{2024}{{Shao et al.}}{{}}}
+\bibcite{deepseekr1}{{3}{2025}{{DeepSeek-AI}}{{}}}
+\bibcite{dapo}{{4}{2025}{{Yu et al.}}{{}}}
+\bibcite{gspo}{{5}{2025a}{{Liu et al.}}{{}}}
+\bibcite{gfpo}{{6}{2025}{{Zhuang et al.}}{{}}}
+\bibcite{drgrpo}{{7}{2025b}{{Liu et al.}}{{}}}
+\bibcite{rlhf}{{8}{2022}{{Ouyang et al.}}{{}}}
+\bibcite{openai_o1}{{9}{2024}{{OpenAI}}{{}}}
+\bibcite{kimik15}{{10}{2025}{{Kimi Team}}{{}}}
+\bibcite{qwq}{{11}{2025}{{Qwen Team}}{{}}}
+\bibcite{openr1}{{12}{2025}{{Beeching et al.}}{{}}}
+\bibcite{numina}{{13}{2024}{{Li et al.}}{{}}}
+\bibcite{prm}{{14}{2023}{{Lightman et al.}}{{}}}
+\bibcite{bon}{{15}{2021}{{Cobbe et al.}}{{}}}
+\bibcite{verl}{{16}{2025}{{Sheng et al.}}{{}}}
+\bibcite{qwen}{{17}{2023}{{Bai et al.}}{{}}}
+\bibcite{cot}{{18}{2022}{{Wei et al.}}{{}}}
+\bibcite{ziegler2019}{{19}{2019}{{Ziegler et al.}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Sensitivity to efficiency threshold $\tau $ (Qwen3.5-9B). \textcolor {red}{\textbf  {[TODO: Fill in actual numbers.]}}}}{7}{table.3}\protected@file@percent }
+\newlabel{tab:tau}{{3}{7}{Sensitivity to efficiency threshold $\tau $ (Qwen3.5-9B). \TODO {Fill in actual numbers.}}{table.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{7}{section*.16}\protected@file@percent }
+\gdef \@abspage@last{8}

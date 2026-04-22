@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-04-16T19:31:36.557435",
+  "pipeline": "PaperOrchestra v1.0 (arXiv:2604.05018)",
+  "inputs": {
+    "idea_md": "ac4cbca26634f41f",
+    "experimental_log_md": "d0c674861b7f60f1",
+    "template_tex": "0f7a75332908e7b7",
+    "conference_guidelines_md": "8ecfd4b74ee4ded0"
+  },
+  "intermediates": {
+    "outline_json": "5ea08761c8c8d61d",
+    "refs_bib": "54f657ac03454bcd",
+    "citation_pool_json": "bcff09a1e756e8b0",
+    "intro_relwork_tex": "d5cf23bf6ecd5bb4",
+    "drafts_paper_tex": "8f0e69957978715e"
+  },
+  "figures": {
+    "fig_ablation_soft_tokens": "1f80fd4df6f07731",
+    "fig_direction_quality_probe": "61e5cebb6dada20a",
+    "fig_dynamic_category_breakdown": "b48857d4b204c2e1",
+    "fig_framework_overview": "f65ec3496be96498",
+    "fig_main_results_tradeoff": "38d70aeb830b426b",
+    "fig_residual_geometry": "fd39881dde0b9b08"
+  },
+  "refinement": {
+    "iter0_score": 67.5,
+    "iter1_score": 70.7,
+    "iter2_score": 72.5,
+    "halt_reason": "ITER_CAP",
+    "best_iteration": 2,
+    "score_trajectory": "67.5 -> 70.7 -> 72.5"
+  },
+  "final": {
+    "paper_tex": "d956f0f9a1729bde",
+    "total_lines": 730,
+    "total_citations": 19,
+    "citation_coverage_pct": 95.0,
+    "anti_leakage": "PASS",
+    "orphan_cites": "PASS"
+  },
+  "gates": {
+    "outline_validation": "PASS (6 figures, 4 clusters, 5 sections, 21 hints)",
+    "citation_coverage": "PASS (95% >= 90% threshold)",
+    "orphan_cite_gate": "PASS (0 orphan keys)",
+    "anti_leakage_check": "PASS",
+    "latex_sanity": "INFORMATIONAL WARN (false positive from \\% comment-strip bug in checker; manual brace-depth analysis confirms depth=0)"
+  }
+}

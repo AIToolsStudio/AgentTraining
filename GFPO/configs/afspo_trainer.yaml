@@ -1,0 +1,71 @@
+# AFSPO 训练配置
+# 基于 verl ppo_trainer.yaml 扩展
+# 用法：在 verl 训练脚本中通过 +algorithm.afspo=xxx 传入
+
+data:
+  train_files: "your_data.parquet"
+  val_files: "your_val.parquet"
+  train_batch_size: 256
+  max_prompt_length: 1024
+  max_response_length: 8192
+
+actor_rollout_ref:
+  model:
+    path: "/path/to/Qwen2.5-7B-Instruct"
+    enable_gradient_checkpointing: true
+
+  actor:
+    strategy: fsdp
+    ppo_mini_batch_size: 64
+    ppo_epochs: 1
+    clip_ratio: 0.2           # token 级 clip（消融用）
+    loss_agg_mode: "token-mean"
+    use_kl_loss: false
+    use_dynamic_bsz: true
+    optim:
+      lr: 1e-6
+      lr_scheduler_type: "cosine"
+
+  rollout:
+    name: vllm
+    temperature: 1.0
+    n: 8                      # G_base（动态采样时为基础值）
+    gpu_memory_utilization: 0.6
+
+algorithm:
+  adv_estimator: grpo         # 基础优势估计器，AFSPO 在其基础上修改
+
+  # ===== AFSPO 扩展配置 =====
+  afspo:
+    enabled: true
+
+    # 动态采样
+    G_base: 8                 # 每轮基础采样数
+    G_max: 32                 # 最大采样上限
+    var_threshold: 0.10       # 方差阈值，超过则停止采样
+
+    # 过滤
+    k: 8                      # 保留 top-k 样本
+    filter_metric: "token_efficiency"
+    # 可选: "length" / "token_efficiency" / "pareto"
+
+    # 序列级 clipping（GSPO）
+    use_seq_level_clip: true  # true=GSPO模式，false=GRPO模式
+
+    # Token 效率掩码
+    use_token_mask: true
+    entropy_threshold: 0.5
+    low_entropy_scale: 0.3
+
+    # 难度自适应
+    use_difficulty_estimation: true
+
+trainer:
+  total_epochs: 3
+  project_name: "AFSPO_paper"
+  experiment_name: "afspo_7b_math"
+  n_gpus_per_node: 8
+  nnodes: 1
+  save_freq: 50
+  test_freq: 25
+  logger: ["console", "tensorboard"]

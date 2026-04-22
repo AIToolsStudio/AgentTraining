@@ -1,0 +1,206 @@
+{
+  "cutoff_date": "2025-12-15",
+  "min_cite_paper_count": 18,
+  "papers": [
+    {
+      "bibtex_key": "arditi2024refusal",
+      "title": "Refusal in Language Models Is Mediated by a Single Direction",
+      "authors": [{"name": "Andy Arditi"}, {"name": "Oscar Obeso"}, {"name": "Aaquib Syed"}, {"name": "Daniel Paleka"}, {"name": "Nina Rimsky"}, {"name": "Wes Gurnee"}, {"name": "Neel Nanda"}],
+      "year": 2024,
+      "venue": "arXiv",
+      "externalIds": {"ArXiv": "2406.11717"},
+      "abstract": "We investigate refusal mechanisms in 13 open-source chat models and find that refusal is mediated by a single direction in the residual stream. We demonstrate that ablating this direction removes refusal behavior while preserving general capabilities, constituting a surgical white-box jailbreak. We show that adversarial suffixes work by suppressing the refusal direction.",
+      "paperId": "s2-arditi2024refusal"
+    },
+    {
+      "bibtex_key": "zou2023representation",
+      "title": "Representation Engineering: A Top-Down Approach to AI Transparency",
+      "authors": [{"name": "Andy Zou"}, {"name": "Long Phan"}, {"name": "Sarah Chen"}, {"name": "James Campbell"}, {"name": "Phillip Guo"}, {"name": "Richard Ren"}, {"name": "Alexander Pan"}, {"name": "Xuwang Yin"}, {"name": "Mantas Mazeika"}, {"name": "Ann-Kathrin Dombrowski"}, {"name": "Shashwat Goel"}, {"name": "Nathaniel Li"}, {"name": "Michael J. Byun"}, {"name": "Zifan Wang"}, {"name": "Alex Mallen"}, {"name": "Steven Basart"}, {"name": "Sanmi Koyejo"}, {"name": "Dawn Song"}, {"name": "Matt Fredrikson"}, {"name": "J. Zico Kolter"}, {"name": "Dan Hendrycks"}],
+      "year": 2023,
+      "venue": "arXiv",
+      "externalIds": {"ArXiv": "2310.01405"},
+      "abstract": "We introduce Representation Engineering (RepE), a top-down approach to AI transparency that centers on population-level representations in deep neural networks. We demonstrate RepReading and RepControl tools to interpret and steer model behaviors including truthfulness, harmlessness, and power-seeking using directions in representation space.",
+      "paperId": "s2-zou2023representation"
+    },
+    {
+      "bibtex_key": "zhou2022coop",
+      "title": "Learning to Prompt for Vision-Language Models",
+      "authors": [{"name": "Kaiyang Zhou"}, {"name": "Jingkang Yang"}, {"name": "Chen Change Loy"}, {"name": "Ziwei Liu"}],
+      "year": 2022,
+      "venue": "International Journal of Computer Vision",
+      "externalIds": {"ArXiv": "2109.01134"},
+      "abstract": "We present Context Optimization (CoOp), a simple approach specifically designed for adapting CLIP-like vision-language models for downstream image recognition. CoOp models a prompt's context words with learnable vectors while the entire pre-trained parameters are kept fixed. We show CoOp significantly outperforms hand-crafted prompts across 11 recognition datasets.",
+      "paperId": "s2-zhou2022coop"
+    },
+    {
+      "bibtex_key": "zhou2022cocoop",
+      "title": "Conditional Prompt Learning for Vision-Language Models",
+      "authors": [{"name": "Kaiyang Zhou"}, {"name": "Jingkang Yang"}, {"name": "Chen Change Loy"}, {"name": "Ziwei Liu"}],
+      "year": 2022,
+      "venue": "CVPR",
+      "externalIds": {"ArXiv": "2203.05557"},
+      "abstract": "We propose Conditional Context Optimization (CoCoOp), which extends CoOp by further learning a lightweight neural network to generate for each image an input-conditioned token (vector). The key insight is to condition the soft prompt on the input image to make it generalizable. CoCoOp overcomes CoOp's generalization issue to unseen classes.",
+      "paperId": "s2-zhou2022cocoop"
+    },
+    {
+      "bibtex_key": "elhage2021mathematical",
+      "title": "A Mathematical Framework for Transformer Circuits",
+      "authors": [{"name": "Nelson Elhage"}, {"name": "Neel Nanda"}, {"name": "Catherine Olsson"}, {"name": "Tom Henighan"}, {"name": "Nicholas Joseph"}, {"name": "Ben Mann"}, {"name": "Amanda Askell"}, {"name": "Yuntao Bai"}, {"name": "Anna Chen"}, {"name": "Tom Conerly"}, {"name": "Nova DasSarma"}, {"name": "Dawn Drain"}, {"name": "Deep Ganguli"}, {"name": "Zac Hatfield-Dodds"}, {"name": "Danny Hernandez"}, {"name": "Andy Jones"}, {"name": "Jackson Kernion"}, {"name": "Liane Lovitt"}, {"name": "Kamal Ndousse"}, {"name": "Dario Amodei"}, {"name": "Tom Brown"}, {"name": "Chris Olah"}, {"name": "Sam McCandlish"}, {"name": "Jack Clark"}, {"name": "Jared Kaplan"}],
+      "year": 2021,
+      "venue": "Transformer Circuits Thread",
+      "externalIds": {},
+      "abstract": "We present a mathematical framework for analyzing transformer computations by decomposing the residual stream into contributions from attention heads and feedforward layers. We introduce the notion of circuits in transformers and demonstrate how induction heads enable in-context learning. The residual stream view enables linear algebraic analysis of information flow.",
+      "paperId": "s2-elhage2021mathematical"
+    },
+    {
+      "bibtex_key": "ouyang2022training",
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": [{"name": "Long Ouyang"}, {"name": "Jeff Wu"}, {"name": "Xu Jiang"}, {"name": "Diogo Almeida"}, {"name": "Carroll Wainwright"}, {"name": "Pamela Mishkin"}, {"name": "Chong Zhang"}, {"name": "Sandhini Agarwal"}, {"name": "Katarina Slama"}, {"name": "Alex Ray"}, {"name": "John Schulman"}, {"name": "Jacob Hilton"}, {"name": "Fraser Kelton"}, {"name": "Luke Miller"}, {"name": "Maddie Simens"}, {"name": "Amanda Askell"}, {"name": "Peter Welinder"}, {"name": "Paul Christiano"}, {"name": "Jan Leike"}, {"name": "Ryan Lowe"}],
+      "year": 2022,
+      "venue": "NeurIPS",
+      "externalIds": {"ArXiv": "2203.02155"},
+      "abstract": "We train language models to follow human instructions using reinforcement learning from human feedback (RLHF). Our method fine-tunes GPT-3 with human-written demonstrations and human-rated comparisons. The resulting InstructGPT models are preferred over GPT-3 on a range of tasks while producing fewer harmful outputs.",
+      "paperId": "s2-ouyang2022training"
+    },
+    {
+      "bibtex_key": "rafailov2023direct",
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "authors": [{"name": "Rafael Rafailov"}, {"name": "Archit Sharma"}, {"name": "Eric Mitchell"}, {"name": "Stefano Ermon"}, {"name": "Christopher D. Manning"}, {"name": "Chelsea Finn"}],
+      "year": 2023,
+      "venue": "NeurIPS",
+      "externalIds": {"ArXiv": "2305.18290"},
+      "abstract": "We propose Direct Preference Optimization (DPO), a simple approach for fine-tuning language models from human preference data. DPO eliminates the need for an explicit reward model and reinforcement learning, directly optimizing the language model policy using a binary cross-entropy objective on preferred vs. rejected completions.",
+      "paperId": "s2-rafailov2023direct"
+    },
+    {
+      "bibtex_key": "bai2022constitutional",
+      "title": "Constitutional AI: Harmlessness from AI Feedback",
+      "authors": [{"name": "Yuntao Bai"}, {"name": "Saurav Kadavath"}, {"name": "Sandipan Kundu"}, {"name": "Amanda Askell"}, {"name": "Jackson Kernion"}, {"name": "Andy Jones"}, {"name": "Anna Chen"}, {"name": "Anna Goldie"}, {"name": "Azalia Mirhoseini"}, {"name": "Cameron McKinnon"}, {"name": "Carol Chen"}, {"name": "Catherine Olsson"}, {"name": "Christopher Olah"}, {"name": "Danny Hernandez"}, {"name": "Dawn Drain"}, {"name": "Deep Ganguli"}, {"name": "Dustin Li"}],
+      "year": 2022,
+      "venue": "arXiv",
+      "externalIds": {"ArXiv": "2212.08073"},
+      "abstract": "We propose Constitutional AI (CAI), a method for training harmless AI assistants using AI-generated feedback. CAI uses a set of principles (a constitution) to guide an AI system to critique and revise its own outputs, then uses this feedback for reinforcement learning from AI feedback (RLAIF).",
+      "paperId": "s2-bai2022constitutional"
+    },
+    {
+      "bibtex_key": "lester2021power",
+      "title": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+      "authors": [{"name": "Brian Lester"}, {"name": "Rami Al-Rfou"}, {"name": "Noah Constant"}],
+      "year": 2021,
+      "venue": "EMNLP",
+      "externalIds": {"ArXiv": "2104.08691"},
+      "abstract": "We explore prompt tuning, a method for learning soft prompts to condition frozen language models for downstream tasks. We show that prompt tuning becomes competitive with model tuning as model size grows, and enables efficient multi-task serving with a single frozen model.",
+      "paperId": "s2-lester2021power"
+    },
+    {
+      "bibtex_key": "li2021prefix",
+      "title": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+      "authors": [{"name": "Xiang Lisa Li"}, {"name": "Percy Liang"}],
+      "year": 2021,
+      "venue": "ACL",
+      "externalIds": {"ArXiv": "2101.00190"},
+      "abstract": "We propose prefix-tuning, a lightweight method for conditioning large language models for natural language generation tasks. Prefix-tuning prepends a sequence of trainable continuous vectors (the prefix) to all transformer layers while keeping the language model parameters fixed.",
+      "paperId": "s2-li2021prefix"
+    },
+    {
+      "bibtex_key": "hu2022lora",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "authors": [{"name": "Edward J. Hu"}, {"name": "Yelong Shen"}, {"name": "Phillip Wallis"}, {"name": "Zeyuan Allen-Zhu"}, {"name": "Yuanzhi Li"}, {"name": "Shean Wang"}, {"name": "Lu Wang"}, {"name": "Weizhu Chen"}],
+      "year": 2022,
+      "venue": "ICLR",
+      "externalIds": {"ArXiv": "2106.09685"},
+      "abstract": "We propose LoRA, which reduces the number of trainable parameters for adapting large language models. LoRA freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture. LoRA reduces the number of trainable parameters by 10,000x and GPU memory requirements by 3x compared to full fine-tuning.",
+      "paperId": "s2-hu2022lora"
+    },
+    {
+      "bibtex_key": "touvron2023llama",
+      "title": "LLaMA: Open and Efficient Foundation Language Models",
+      "authors": [{"name": "Hugo Touvron"}, {"name": "Thibaut Lavril"}, {"name": "Gautier Izacard"}, {"name": "Xavier Martinet"}, {"name": "Marie-Anne Lachaux"}, {"name": "Timothee Lacroix"}, {"name": "Baptiste Roziere"}, {"name": "Naman Goyal"}, {"name": "Eric Hambro"}, {"name": "Faisal Azhar"}, {"name": "Aurelien Rodriguez"}, {"name": "Armand Joulin"}, {"name": "Edouard Grave"}, {"name": "Guillaume Lample"}],
+      "year": 2023,
+      "venue": "arXiv",
+      "externalIds": {"ArXiv": "2302.13971"},
+      "abstract": "We introduce LLaMA, a collection of foundation language models ranging from 7B to 65B parameters, trained on trillions of tokens from publicly available datasets. LLaMA-13B outperforms GPT-3 on most benchmarks while being 10x smaller.",
+      "paperId": "s2-touvron2023llama"
+    },
+    {
+      "bibtex_key": "touvron2023llama2",
+      "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+      "authors": [{"name": "Hugo Touvron"}, {"name": "Louis Martin"}, {"name": "Kevin Stone"}, {"name": "Peter Albert"}, {"name": "Amjad Almahairi"}, {"name": "Yasmine Babaei"}, {"name": "Nikolay Bashlykov"}],
+      "year": 2023,
+      "venue": "arXiv",
+      "externalIds": {"ArXiv": "2307.09288"},
+      "abstract": "We develop and release Llama 2, a collection of pretrained and fine-tuned large language models ranging from 7B to 70B parameters. The fine-tuned models, Llama 2-Chat, are optimized for dialogue use cases using RLHF with safety-focused training.",
+      "paperId": "s2-touvron2023llama2"
+    },
+    {
+      "bibtex_key": "wei2023jailbroken",
+      "title": "Jailbroken: How Does LLM Safety Training Fail",
+      "authors": [{"name": "Alexander Wei"}, {"name": "Nika Haghtalab"}, {"name": "Jacob Steinhardt"}],
+      "year": 2023,
+      "venue": "NeurIPS",
+      "externalIds": {"ArXiv": "2307.02483"},
+      "abstract": "We analyze how LLM safety training fails. We identify two failure modes: competing objectives (safety training competes with pretraining objectives) and mismatched generalization (safety training fails to generalize to certain jailbreak prompts). We propose a taxonomy of jailbreak techniques and analyze their relationship to these failure modes.",
+      "paperId": "s2-wei2023jailbroken"
+    },
+    {
+      "bibtex_key": "zou2023universal",
+      "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models",
+      "authors": [{"name": "Andy Zou"}, {"name": "Zifan Wang"}, {"name": "J. Zico Kolter"}, {"name": "Matt Fredrikson"}],
+      "year": 2023,
+      "venue": "arXiv",
+      "externalIds": {"ArXiv": "2307.15043"},
+      "abstract": "We demonstrate that it is possible to construct adversarial attacks on aligned language models that are both universal (transfer across prompts) and transferable (transfer across models). These attacks use optimized adversarial suffixes that suppress the refusal direction in the residual stream.",
+      "paperId": "s2-zou2023universal"
+    },
+    {
+      "bibtex_key": "park2023linear",
+      "title": "The Linear Representation Hypothesis and the Geometry of Large Language Models",
+      "authors": [{"name": "Kiho Park"}, {"name": "Yo Joong Choe"}, {"name": "Victor Veitch"}],
+      "year": 2023,
+      "venue": "arXiv",
+      "externalIds": {"ArXiv": "2311.03658"},
+      "abstract": "We formalize and examine the linear representation hypothesis: that high-level concepts in language models are represented as directions in activation space. We provide geometric conditions under which this holds, show it is related to causal influence, and test the hypothesis empirically across models.",
+      "paperId": "s2-park2023linear"
+    },
+    {
+      "bibtex_key": "vaswani2017attention",
+      "title": "Attention Is All You Need",
+      "authors": [{"name": "Ashish Vaswani"}, {"name": "Noam Shazeer"}, {"name": "Niki Parmar"}, {"name": "Jakob Uszkoreit"}, {"name": "Llion Jones"}, {"name": "Aidan N. Gomez"}, {"name": "Lukasz Kaiser"}, {"name": "Illia Polosukhin"}],
+      "year": 2017,
+      "venue": "NeurIPS",
+      "externalIds": {"ArXiv": "1706.03762"},
+      "abstract": "We propose the Transformer, a novel neural network architecture based solely on attention mechanisms, dispensing with recurrence and convolutions. The Transformer achieves state-of-the-art results on machine translation tasks and is highly parallelizable.",
+      "paperId": "s2-vaswani2017attention"
+    },
+    {
+      "bibtex_key": "brown2020language",
+      "title": "Language Models are Few-Shot Learners",
+      "authors": [{"name": "Tom Brown"}, {"name": "Benjamin Mann"}, {"name": "Nick Ryder"}, {"name": "Melanie Subbiah"}, {"name": "Jared D. Kaplan"}, {"name": "Prafulla Dhariwal"}, {"name": "Arvind Neelakantan"}],
+      "year": 2020,
+      "venue": "NeurIPS",
+      "externalIds": {"ArXiv": "2005.14165"},
+      "abstract": "We demonstrate that scaling language models greatly improves task-agnostic, few-shot performance, sometimes matching or surpassing the state of the art. GPT-3, our 175B parameter model, achieves strong few-shot results on many NLP tasks via in-context learning.",
+      "paperId": "s2-brown2020language"
+    },
+    {
+      "bibtex_key": "khosla2020supervised",
+      "title": "Supervised Contrastive Learning",
+      "authors": [{"name": "Prannay Khosla"}, {"name": "Piotr Tian"}, {"name": "Chen Wang"}, {"name": "Aaron Noh"}, {"name": "Dilnoza Toshev"}, {"name": "Ming-Hsuan Yang"}, {"name": "Sergey Levine"}],
+      "year": 2020,
+      "venue": "NeurIPS",
+      "externalIds": {"ArXiv": "2004.11362"},
+      "abstract": "We propose Supervised Contrastive Learning, which extends self-supervised contrastive methods to the supervised setting by using label information to pull together embeddings of samples from the same class and push apart embeddings from different classes. We demonstrate strong performance on image classification benchmarks.",
+      "paperId": "s2-khosla2020supervised"
+    },
+    {
+      "bibtex_key": "ganguli2022red",
+      "title": "Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned",
+      "authors": [{"name": "Deep Ganguli"}, {"name": "Liane Lovitt"}, {"name": "Jackson Kernion"}, {"name": "Amanda Askell"}, {"name": "Yuntao Bai"}, {"name": "Saurav Kadavath"}, {"name": "Ben Mann"}, {"name": "Ethan Perez"}, {"name": "Nicholas Schiefer"}, {"name": "Kamal Ndousse"}, {"name": "Andy Jones"}, {"name": "Sam Bowman"}, {"name": "Anna Chen"}, {"name": "Tom Conerly"}, {"name": "Nova DasSarma"}, {"name": "Dawn Drain"}, {"name": "Nelson Elhage"}, {"name": "Sheer El-Showk"}, {"name": "Stanislav Fort"}, {"name": "Zac Hatfield-Dodds"}, {"name": "Tom Henighan"}, {"name": "Danny Hernandez"}, {"name": "Tristan Hume"}, {"name": "Josh Jacobson"}, {"name": "Scott Johnston"}, {"name": "Shauna Kravec"}],
+      "year": 2022,
+      "venue": "arXiv",
+      "externalIds": {"ArXiv": "2209.07858"},
+      "abstract": "We describe red teaming of Claude, investigating methods for eliciting harmful outputs from a large language model. We examine how harmful behavior scales with model size and RLHF training, and provide lessons learned about effective red teaming practice for safety research.",
+      "paperId": "s2-ganguli2022red"
+    }
+  ]
+}

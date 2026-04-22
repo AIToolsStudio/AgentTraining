@@ -1,0 +1,51 @@
+{
+  "iteration": 0,
+  "axis_scores": {
+    "scientific_depth": {
+      "score": 68,
+      "justification": "The paper addresses a clear and well-motivated problem: direction quality in directional ablation. The formalization as an optimization problem is sound. However, the theoretical analysis of why CoCoOp-style prompt optimization discovers purer directions compared to direct gradient-on-v optimization is thin. The paper does not explain the inductive bias advantage of constraining v to lie in the model's semantic space. The Fisher LDA baseline description is incomplete—it claims S_W^{-1} but does not discuss what regularization is used for the high-dimensional d=4096 space."
+    },
+    "technical_execution": {
+      "score": 72,
+      "justification": "The experimental setup is well-described with clear hardware, dataset, and metric specifications. Results are reproducible from the experimental log. However, there is no statistical significance testing (e.g., confidence intervals or multiple run seeds) for the main results. The capability score column is left blank (--) in Table 2, which is a notable omission. The MetaNet architecture is described in text but a formal table or equation specifying the full architecture would strengthen reproducibility."
+    },
+    "logical_flow": {
+      "score": 65,
+      "justification": "The paper flows logically from problem motivation through method to experiments. However, Section 3.3 (CoCoOp method) describes the CoOp and CoCoOp variants back-to-back, but the distilled vs. dynamic distinction only appears in the experiments without a formal definition in the method section. The reader must infer what 'distilled' means. Adding a brief paragraph clarifying the two inference modes (static distilled vs. dynamic at inference time) in Section 3.3 would improve clarity."
+    },
+    "writing_clarity": {
+      "score": 63,
+      "justification": "Writing is generally clear and technical. The abstract is good (under 250 words, covers the key contributions). However, the paper uses 'abliteration', 'directional ablation', and 'censorship removal' somewhat interchangeably without a clear terminological convention. Additionally, the figure captions are occasionally verbose. Table 2 has blank capability cells which reduces reader trust in the completeness of the evaluation."
+    },
+    "evidence_presentation": {
+      "score": 70,
+      "justification": "The main tables (Tables 1-4) are well-constructed with booktabs formatting and clear column headers. Figures cover the key results effectively. The Pareto frontier visualization in Figure 2 is particularly informative. However, Table 2 (main results) is missing capability scores, and the Dynamic analysis in Table 4 would benefit from an average row. The layer ablation in Table 5 is informative but only uses 4 data points."
+    },
+    "academic_style": {
+      "score": 67,
+      "justification": "The paper follows standard ML conference paper conventions. Related work is thorough and cites all required papers. Ethics statement is present. Limitations section is included. The anonymous authorship constraint is respected. However, the paper could better situate itself within the specific mechanistic interpretability sub-community (e.g., citing Nanda et al. for circuit-level analysis, or connecting to the superposition hypothesis)."
+    }
+  },
+  "overall_score": 67.5,
+  "strengths": [
+    "Clear and well-motivated problem statement; direction quality as optimization objective is a novel framing",
+    "Systematic comparison of 6 direction methods provides strong empirical grounding",
+    "The 57% KL reduction claim is specific and compelling",
+    "Norm-preserving biprojected ablation is a clean contribution with clear quantitative support",
+    "Ethics statement and limitations are present and thoughtfully written",
+    "Citation pool is comprehensive and all required citations are included"
+  ],
+  "weaknesses": [
+    "Table 2 (main results) has blank capability score column, reducing completeness of evaluation",
+    "The 'distilled' inference mode is not formally defined in the method section—only mentioned informally in experiments",
+    "No statistical significance testing; all results are single runs",
+    "Fisher LDA regularization for high-dimensional space not specified",
+    "Terminological inconsistency: 'abliteration', 'directional ablation', 'censorship removal' used interchangeably",
+    "Table 4 (dynamic analysis) missing average row for easy comparison"
+  ],
+  "questions": [
+    "What regularization epsilon is used for S_W in the Fisher LDA baseline for d=4096 dimensional residual space?",
+    "What does 'distilled' mean precisely in 'CoCoOp distilled'? Is this just the static training-time direction (fixed at inference), as opposed to dynamic per-prompt?",
+    "Are the results in Table 2 from single runs? If so, how stable are the results across different random seeds?"
+  ]
+}

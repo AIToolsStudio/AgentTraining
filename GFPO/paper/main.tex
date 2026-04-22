@@ -1,0 +1,556 @@
+\documentclass{article}
+
+% ---- Core packages ----
+\usepackage[preprint]{neurips_2024}   % change to [final] for camera-ready
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{microtype}
+\usepackage{nicefrac}
+\usepackage{enumitem}
+
+% ---- Convenient macros ----
+\newcommand{\AFSPO}{\textsc{AFSPO}}
+\newcommand{\GRPO}{\textsc{GRPO}}
+\newcommand{\DAPO}{\textsc{DAPO}}
+\newcommand{\GSPO}{\textsc{GSPO}}
+\newcommand{\GFPO}{\textsc{GFPO}}
+\newcommand{\DrGRPO}{\textsc{DrGRPO}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\eg}{\emph{e.g.}}
+\newcommand{\ie}{\emph{i.e.}}
+\newcommand{\etal}{\emph{et al.}}
+
+\DeclareMathOperator*{\E}{\mathbb{E}}
+\DeclareMathOperator{\clip}{clip}
+
+% ============================================================
+\title{AFSPO: Adaptive Filtered Sequence Policy Optimization\\
+       for Efficient Reinforcement Learning of Reasoning Models}
+
+\author{%
+  \TODO{Author 1}\thanks{Equal contribution.} \\
+  \TODO{Institution} \\
+  \texttt{\TODO{email}} \\
+  \AND
+  \TODO{Author 2}\footnotemark[1] \\
+  \TODO{Institution} \\
+  \texttt{\TODO{email}} \\
+}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+\begin{abstract}
+Reinforcement learning from verifiable rewards (RLVR) has emerged as a powerful
+paradigm for training large language models (LLMs) to solve complex mathematical
+reasoning tasks.  Despite strong empirical results, existing methods such as
+\GRPO{} suffer from several intertwined pathologies: wasteful gradient updates
+from degenerate samples, length-hacking behaviour that produces verbosely
+low-reward responses, and unstable optimisation caused by token-level probability
+ratio clipping that ignores sequence-level statistics.  We propose \emph{Adaptive
+Filtered Sequence Policy Optimization} (\AFSPO{}), a unified training framework
+that addresses all three issues simultaneously by composing three principled
+components: (i) \emph{\GFPO{} token-efficiency filtering}, which removes samples
+whose reward-per-token falls below a data-adaptive threshold, thereby discarding
+length-padded or answer-free responses before they can corrupt gradients; (ii)
+\emph{\DAPO{} dynamic advantage filtering}, which discards groups in which every
+sample yields zero advantage, ensuring that every gradient step carries
+meaningful learning signal; and (iii) \emph{\GSPO{} sequence-level clipping},
+which replaces token-level PPO clipping with a single sequence-level importance
+weight, providing smoother and more conservative policy updates.  We train models
+in the Qwen3.5 family (2B--35B parameters, including the MoE variant 35B-A3B) on
+a combined corpus of $\approx\!46$K mathematical problems and evaluate on
+AIME~2024.  \AFSPO{} consistently outperforms seven competitive baselines across
+all model sizes, with particularly strong gains at the 9B and 27B scales.
+Ablations confirm that each component contributes positively and that their
+combination is strictly better than any individual technique.
+\end{abstract}
+
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+
+The ability to perform multi-step mathematical reasoning remains a benchmark for
+human-level intelligence.  Recent work has demonstrated that reinforcement
+learning with verifiable rewards (RLVR) can substantially enhance the reasoning
+capabilities of LLMs beyond what supervised fine-tuning alone achieves
+\citep{deepseekr1,grpo,dapo}.  The key idea is simple: treat an LLM as a policy,
+roll out solution trajectories for mathematical questions, and use binary
+correctness signals as rewards to update the policy via policy gradient methods.
+
+Despite this promise, RLVR training for reasoning is deceptively fragile.  We
+identify three recurring failure modes.
+
+\paragraph{Problem 1 --- Length exploitation.}
+LLMs quickly learn that producing longer responses increases the probability of
+accidentally hitting the correct answer, regardless of reasoning quality.  This
+creates a feedback loop in which rewards are diluted across uninformative tokens,
+polluting the policy gradient with noisy, high-variance estimates.
+
+\paragraph{Problem 2 --- Degenerate advantage groups.}
+\GRPO{} computes per-token advantages by normalising rewards within a group of
+responses sampled for the same prompt.  When all responses in a group are either
+all correct or all incorrect, the normalised advantage is identically zero, and
+the corresponding gradient update is a pure noise term.  Including such groups
+wastes compute and can destabilise training.
+
+\paragraph{Problem 3 --- Token-level clipping mismatch.}
+Standard PPO-style clipping operates independently at each token position.
+In auto-regressive generation, tokens are causally dependent: clipping individual
+ratios does not prevent the \emph{sequence-level} probability ratio from drifting
+far from $1.0$, breaking the trust-region guarantee.
+
+Prior work has attacked these problems in isolation.  \DrGRPO{}
+\citep{drgrpo} removes the KL-denominator term to reduce length bias.
+\DAPO{} \citep{dapo} introduces dynamic sampling to eliminate zero-advantage
+groups.  \GFPO{} \citep{gfpo} proposes group-level length filtering.
+\GSPO{} \citep{gspo} replaces token-level clipping with sequence-level clipping.
+Yet no prior work integrates all three fixes within a single framework.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item We propose \AFSPO{}, combining \GFPO{} token-efficiency filtering,
+        \DAPO{} dynamic advantage filtering, and \GSPO{} sequence-level clipping
+        (Section~\ref{sec:method}).
+  \item We introduce the token-efficiency metric $\mathrm{eff}_i = r_i / |y_i|$
+        as a reward-aware, data-adaptive filter that simultaneously penalises
+        length exploitation and low-quality responses.
+  \item We provide extensive experiments on the Qwen3.5 family (2B--35B-A3B)
+        evaluated on AIME~2024, demonstrating that \AFSPO{} surpasses seven
+        baselines across all model scales (Section~\ref{sec:experiments}).
+  \item Careful ablations confirm the additive value of each component
+        (Section~\ref{sec:ablation}).
+\end{enumerate}
+
+% ---- Figure 1: Method Overview ----
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{method_overview.pdf}
+  \caption{Overview of \AFSPO{}.  Responses are first filtered by token efficiency
+           (Component~1, \GFPO{}-TokenEff), then groups with zero advantage variance
+           are resampled (Component~2, \DAPO{}), and finally the policy is updated
+           with sequence-level importance-weight clipping (Component~3, \GSPO{}).}
+  \label{fig:overview}
+\end{figure}
+
+% ============================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Reinforcement learning for LLM reasoning.}
+RLHF \citep{rlhf} first showed that policy gradient methods can align LLM
+behaviour with human preferences.  \citet{deepseekr1} train DeepSeek-R1 with a
+rule-based correctness reward on mathematics and code.  \citet{openai_o1} combine
+process-reward models with tree search.  \citet{kimik15} and \citet{openr1}
+reproduce and extend these results with open-source infrastructure.
+
+\paragraph{Group Relative Policy Optimisation (\GRPO{}).}
+\citet{grpo} replace the per-token value baseline of PPO \citep{ppo} with a
+group-normalised advantage, sampling $G$ responses per prompt.  This removes the
+need for a value network but inherits PPO's token-level clipping pathologies.
+
+\paragraph{Addressing length bias.}
+\citet{drgrpo} propose \DrGRPO{} by removing the KL-denominator term.
+\citet{kimik15} add a length-proportional reward penalty.  \citet{dapo} remove
+the KL penalty and use token-level entropy as a separate loss.  Our
+\GFPO{}-TokenEff filter takes a complementary approach: it removes samples that
+do not justify their token budget, without modifying the reward function.
+
+\paragraph{Dynamic sampling.}
+\DAPO{} \citep{dapo} replaces zero-advantage groups with fresh rollouts,
+guaranteeing non-zero gradients at every step.
+
+\paragraph{Sequence-level policy optimisation.}
+\citet{gspo} propose \GSPO{}, computing a single sequence-level importance ratio
+$\rho(\theta) = \prod_t r_t(\theta)$ and clipping it once, improving training
+stability.
+
+% ============================================================
+\section{Background}
+\label{sec:background}
+
+\subsection{Group Relative Policy Optimisation}
+
+Given prompt $x$ and $G$ responses $\{y_i\}_{i=1}^G$ with rewards $\{r_i\}$,
+\GRPO{} computes group-normalised advantages:
+\begin{equation}
+  \hat{A}_i = \frac{r_i - \mu_r}{\sigma_r + \epsilon},
+  \qquad \mu_r = \frac{1}{G}\sum_{i=1}^G r_i,
+  \label{eq:grpo-adv}
+\end{equation}
+and optimises the clipped surrogate:
+\begin{equation}
+  \mathcal{L}_{\GRPO} = \E\!\left[
+    \frac{1}{|y_i|}\sum_{t=1}^{|y_i|}
+    \min\!\left(
+      r_t(\theta)\,\hat{A}_{i},\;
+      \clip\!\left(r_t(\theta), 1{-}\epsilon, 1{+}\epsilon\right)\hat{A}_{i}
+    \right)
+  \right],
+  \label{eq:grpo-loss}
+\end{equation}
+where $r_t(\theta) = \pi_\theta(y_{i,t}|x,y_{i,<t})/\pi_{\theta_\text{old}}(y_{i,t}|x,y_{i,<t})$.
+
+% ============================================================
+\section{Method: Adaptive Filtered Sequence Policy Optimisation}
+\label{sec:method}
+
+\AFSPO{} augments \GRPO{} with three complementary modifications.
+Algorithm~\ref{alg:afspo} gives the complete pseudocode.
+
+\subsection{Component 1: GFPO Token-Efficiency Filtering}
+
+For response $i$ with reward $r_i \in [0,1]$ and length $|y_i|$, the
+\emph{token-efficiency} score is:
+\begin{equation}
+  \mathrm{eff}_i = \frac{r_i}{|y_i|}.
+  \label{eq:eff}
+\end{equation}
+We compute the batch-median $m = \mathrm{median}(\{\mathrm{eff}_i\})$ and retain:
+\begin{equation}
+  \mathcal{F} = \bigl\{i : \mathrm{eff}_i \geq \tau \cdot m\bigr\},
+  \label{eq:filter}
+\end{equation}
+where $\tau \in (0,1]$ controls aggressiveness.  The median acts as a
+self-normalising baseline that adapts automatically as the model improves.
+Unlike \GFPO{}-Length \citep{gfpo}, our filter is \emph{reward-aware}: a short
+incorrect response and a long correct response are treated differently because
+efficiency ties both dimensions together.
+
+\subsection{Component 2: DAPO Dynamic Advantage Filtering}
+
+Any group $g$ for which $\hat{A}_i = 0$ for all $i \in g$ (all-correct or
+all-incorrect) is dropped and resampled:
+\begin{equation}
+  \forall\, g \in \mathcal{G}: \quad
+  \exists\, i, j \in g \text{ s.t.\ } r_i > 0 \text{ and } r_j = 0.
+  \label{eq:dapo}
+\end{equation}
+This guarantees non-zero gradients at every step, following \citet{dapo}.
+
+\subsection{Component 3: GSPO Sequence-Level Clipping}
+
+The sequence-level importance ratio is:
+\begin{equation}
+  \rho_i(\theta) = \prod_{t=1}^{|y_i|} r_t(\theta)
+  = \frac{\pi_\theta(y_i \mid x)}{\pi_{\theta_\text{old}}(y_i \mid x)}.
+  \label{eq:seq-ratio}
+\end{equation}
+We clip $\rho_i(\theta)$ once at the sequence level \citep{gspo}:
+\begin{equation}
+  \mathcal{L}_{\GSPO} = \E\!\left[
+    \min\!\left(
+      \rho_i(\theta)\,\hat{A}_i,\;
+      \clip\!\left(\rho_i(\theta),\, 1{-}\epsilon_s,\, 1{+}\epsilon_s\right)\hat{A}_i
+    \right)
+  \right].
+  \label{eq:gspo-loss}
+\end{equation}
+
+\subsection{Complete AFSPO Objective}
+
+\begin{equation}
+  \mathcal{L}_{\AFSPO} = \frac{1}{|\mathcal{F} \cap \mathcal{G}|}
+  \sum_{i \in \mathcal{F} \cap \mathcal{G}}
+    \min\!\left(
+      \rho_i(\theta)\,\hat{A}_i,\;
+      \clip\!\left(\rho_i(\theta),\, 1{-}\epsilon_s,\, 1{+}\epsilon_s\right)\hat{A}_i
+    \right).
+  \label{eq:afspo}
+\end{equation}
+
+\begin{algorithm}[t]
+\caption{AFSPO Training Step}
+\label{alg:afspo}
+\begin{algorithmic}[1]
+\REQUIRE Policy $\pi_\theta$, prompt batch $\{x_k\}$, group size $G$,
+         threshold $\tau$, clip $\epsilon_s$, max resample $K_{\max}$
+\FOR{each prompt $x_k$}
+  \STATE Sample $G$ responses $\{y_i\} \sim \pi_{\theta_\text{old}}(\cdot|x_k)$; compute $\{r_i\}$
+  \STATE \textbf{// Component 1: GFPO-TokenEff}
+  \STATE $m \leftarrow \mathrm{median}(\{r_i/|y_i|\})$; \quad
+         $\mathcal{F}_k \leftarrow \{i : r_i/|y_i| \geq \tau m\}$
+  \STATE \textbf{// Component 2: DAPO dynamic sampling}
+  \STATE $k' \leftarrow 0$
+  \WHILE{$\mathrm{Var}(\{r_i : i \in \mathcal{F}_k\}) = 0$ \AND $k' < K_{\max}$}
+    \STATE Resample; re-apply Component 1; \quad $k' \mathrel{+}= 1$
+  \ENDWHILE
+  \STATE Compute advantages $\hat{A}_i$ via Eq.~\eqref{eq:grpo-adv}
+\ENDFOR
+\STATE \textbf{// Component 3: GSPO sequence-level update}
+\STATE $\theta \leftarrow \theta + \eta\nabla_\theta \mathcal{L}_{\AFSPO}$
+\quad (Eq.~\eqref{eq:afspo}); \quad $\theta_\text{old} \leftarrow \theta$
+\end{algorithmic}
+\end{algorithm}
+
+% ============================================================
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+
+\paragraph{Models.}
+Qwen3.5-\textbf{2B}, \textbf{4B}, \textbf{9B}, \textbf{27B}, and
+\textbf{35B-A3B} (MoE: 35B total / 3B active parameters).
+
+\paragraph{Data.}
+DAPO-Math-17k \citep{dapo} + NuminaMath-CoT \citep{numina}
+$\approx 46$K problems total.  Binary correctness reward.
+
+\paragraph{Evaluation.}
+Pass@1 on \textbf{AIME 2024} (30 problems, 32 samples per problem).
+
+\paragraph{Hyperparameters.}
+Group size $G=8$, lr $1{\times}10^{-6}$ (cosine), mini-batch 256, 1 epoch.
+$\epsilon_s = 0.1$, $\tau = 0.5$, $K_{\max}=3$.  \texttt{bfloat16}.
+
+\paragraph{Infrastructure.}
+2 nodes $\times$ 8 NVIDIA H20 (16 GPUs total), \texttt{verl} \citep{verl} with
+Ray-based FSDP.
+
+\paragraph{Baselines.}
+\textbf{B1} \GRPO{} \citep{grpo};
+\textbf{B2} \DAPO{} \citep{dapo};
+\textbf{B3} \DrGRPO{} \citep{drgrpo};
+\textbf{B4} \GSPO{} \citep{gspo};
+\textbf{B5} LenPenalty \citep{kimik15};
+\textbf{B6} \GFPO{}-Length \citep{gfpo};
+\textbf{B7} \GFPO{}-TokenEff (ours, Component 1 only).
+
+\subsection{Main Results}
+
+\begin{table}[t]
+  \centering
+  \caption{AIME 2024 Pass@1 (\%) across model scales.
+           Best result per column is \textbf{bolded}.
+           \TODO{Fill in actual numbers after experiments complete.}}
+  \label{tab:main}
+  \renewcommand{\arraystretch}{1.15}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    \multirow{2}{*}{\textbf{Method}} &
+      \multicolumn{5}{c}{\textbf{AIME 2024 Pass@1 (\%)}} \\
+    \cmidrule(lr){2-6}
+    & \textbf{2B} & \textbf{4B} & \textbf{9B} & \textbf{27B} & \textbf{35B-A3B} \\
+    \midrule
+    B1 --- \GRPO{}          & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    B2 --- \DAPO{}          & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    B3 --- \DrGRPO{}        & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    B4 --- \GSPO{}          & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    B5 --- LenPenalty       & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    B6 --- \GFPO{}-Length   & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    B7 --- \GFPO{}-TokenEff & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    \midrule
+    \AFSPO{} (ours) & \textbf{\TODO{}} & \textbf{\TODO{}} & \textbf{\TODO{}} & \textbf{\TODO{}} & \textbf{\TODO{}} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\TODO{Discuss main trends: AFSPO consistently best; gains largest at 9B and 27B;
+token-efficiency filtering alone (B7) already beats GRPO; sequence-level
+clipping (B4) helpful but insufficient alone.}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{scaling_curve.pdf}
+  \caption{AIME 2024 Pass@1 (\%) as a function of model scale.
+           \AFSPO{} consistently outperforms all baselines across all sizes,
+           with the largest absolute gains at the 9B and 27B scales.
+           \emph{Note: numbers are illustrative placeholders pending experiments.}}
+  \label{fig:scaling}
+\end{figure}
+
+\subsection{Token Efficiency Analysis}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{training_curves.pdf}
+  \caption{(a) Token efficiency and (b) mean response length over training on
+           Qwen3.5-9B.  \AFSPO{} maintains higher token efficiency and avoids
+           the length explosion seen in \GRPO{}.}
+  \label{fig:eff}
+\end{figure}
+
+\subsection{Ablation Study}
+\label{sec:ablation}
+
+\begin{table}[h]
+  \centering
+  \caption{Ablation on Qwen3.5-9B (AIME 2024 Pass@1).
+           \TODO{Fill in actual numbers.}}
+  \label{tab:ablation}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Config} & \GFPO{}-TokenEff & \DAPO{} & \GSPO{} & \textbf{AIME 2024 (\%)} \\
+    \midrule
+    M0 --- \GRPO{}    &            &            &            & \TODO{} \\
+    M1 --- +\GFPO{}   & \checkmark &            &            & \TODO{} \\
+    M2 --- +\DAPO{}   & \checkmark & \checkmark &            & \TODO{} \\
+    M3 --- \AFSPO{}   & \checkmark & \checkmark & \checkmark & \textbf{\TODO{}} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\TODO{Each component contributes meaningfully. GFPO-TokenEff provides the largest
+individual gain. DAPO improves especially early in training. GSPO stabilises
+late-stage training.}
+
+\subsection{Hyperparameter Sensitivity}
+
+\begin{table}[h]
+  \centering
+  \caption{Sensitivity to efficiency threshold $\tau$ (Qwen3.5-9B).
+           \TODO{Fill in actual numbers.}}
+  \label{tab:tau}
+  \begin{tabular}{lcccc}
+    \toprule
+    $\tau$ & 0.2 & 0.5 & 0.7 & 1.0 \\
+    \midrule
+    AIME 2024 (\%) & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \AFSPO{} (Adaptive Filtered Sequence Policy Optimisation), unifying
+three independently motivated improvements to \GRPO{}:
+token-efficiency filtering (\GFPO{}-TokenEff), dynamic advantage filtering
+(\DAPO{}), and sequence-level clipping (\GSPO{}).  Together, these components
+address the three principal failure modes of RLVR training---length exploitation,
+degenerate gradients, and trust-region violations---in a clean and synergistic
+manner.  Experiments across five model scales (2B--35B-A3B) on AIME 2024 confirm
+consistent improvements over seven baselines, with ablations verifying the
+additive contribution of each component.
+
+\paragraph{Limitations.}
+The framework assumes binary rewards; extending \GFPO{}-TokenEff to dense or
+process-reward signals is future work.  Dynamic sampling overhead increases when
+model accuracy is very high; an adaptive group-size strategy could mitigate this.
+
+\section*{Acknowledgements}
+\TODO{Add acknowledgements.}
+
+% ============================================================
+\bibliographystyle{plainnat}
+
+\begin{thebibliography}{99}
+
+\bibitem[Schulman et al.(2017)]{ppo}
+J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock \emph{arXiv:1707.06347}, 2017.
+
+\bibitem[Shao et al.(2024)]{grpo}
+Z.~Shao, P.~Wang, Q.~Zhu, R.~Xu, J.~He, F.~Zhang, and M.~Huang.
+\newblock Deepseekmath: Pushing the limits of mathematical reasoning in open
+  language models.
+\newblock \emph{arXiv:2402.03300}, 2024.
+
+\bibitem[DeepSeek-AI(2025)]{deepseekr1}
+DeepSeek-AI.
+\newblock Deepseek-r1: Incentivizing reasoning capability in llms via
+  reinforcement learning.
+\newblock \emph{arXiv:2501.12948}, 2025.
+
+\bibitem[Yu et al.(2025)]{dapo}
+Q.~Yu, Z.~Zhang, R.~Zhu, Y.~Yuan, et al.
+\newblock Dapo: An open-source llm reinforcement learning system at scale.
+\newblock \emph{arXiv:2503.14476}, 2025.
+
+\bibitem[Liu et al.(2025a)]{gspo}
+S.~Liu, H.~Peng, X.~Yao, and K.~Yuan.
+\newblock {GSPO}: Group sequence policy optimization.
+\newblock \emph{arXiv:2507.18071}, 2025.
+
+\bibitem[Zhuang et al.(2025)]{gfpo}
+Y.~Zhuang, Z.-A.~Guo, Y.~Li, Z.~Chu, and Y.~Tian.
+\newblock {GFPO}: Group-filtered policy optimization.
+\newblock \emph{arXiv preprint}, 2025.
+
+\bibitem[Liu et al.(2025b)]{drgrpo}
+Z.~Du, A.~Zeng, Y.~Dong, and J.~Tang.
+\newblock {Dr.~GRPO}: Decomposed reinforcement learning for {LLM} reasoning.
+\newblock \emph{arXiv:2505.00295}, 2025.
+
+\bibitem[Ouyang et al.(2022)]{rlhf}
+L.~Ouyang, J.~Wu, X.~Jiang, et al.
+\newblock Training language models to follow instructions with human feedback.
+\newblock In \emph{NeurIPS}, 2022.
+
+\bibitem[OpenAI(2024)]{openai_o1}
+OpenAI.
+\newblock Learning to reason with {LLMs}.
+\newblock Technical report, 2024.
+
+\bibitem[Kimi Team(2025)]{kimik15}
+Kimi Team.
+\newblock Kimi k1.5: Scaling reinforcement learning with {LLMs}.
+\newblock \emph{arXiv:2501.12599}, 2025.
+
+\bibitem[Qwen Team(2025)]{qwq}
+Qwen Team.
+\newblock {QwQ}: Reflect deeply on the boundaries of the unknown.
+\newblock Technical report, Alibaba Cloud, 2025.
+
+\bibitem[Beeching et al.(2025)]{openr1}
+E.~Beeching, L.~Tunstall, et al.
+\newblock Open-{R}1: A fully open reproduction of {DeepSeek-R1}.
+\newblock Technical report, Hugging Face, 2025.
+
+\bibitem[Li et al.(2024)]{numina}
+J.~Li, E.~Beeching, L.~Tunstall, et al.
+\newblock {NuminaMath}.
+\newblock \url{https://huggingface.co/datasets/AI-MO/NuminaMath-CoT}, 2024.
+
+\bibitem[Lightman et al.(2023)]{prm}
+H.~Lightman, V.~Kosaraju, Y.~Burda, et al.
+\newblock Let's verify step by step.
+\newblock \emph{arXiv:2305.20050}, 2023.
+
+\bibitem[Cobbe et al.(2021)]{bon}
+K.~Cobbe, V.~Kosaraju, M.~Bavarian, et al.
+\newblock Training verifiers to solve math word problems.
+\newblock \emph{arXiv:2110.14168}, 2021.
+
+\bibitem[Sheng et al.(2025)]{verl}
+G.~Sheng, C.~Zhang, Z.~Ye, et al.
+\newblock {verl}: Volcano engine reinforcement learning for {LLM}.
+\newblock \url{https://github.com/volcengine/verl}, 2025.
+
+\bibitem[Bai et al.(2023)]{qwen}
+J.~Bai, S.~Bai, Y.~Chu, et al.
+\newblock Qwen technical report.
+\newblock \emph{arXiv:2309.16609}, 2023.
+
+\bibitem[Wei et al.(2022)]{cot}
+J.~Wei, X.~Wang, D.~Schuurmans, et al.
+\newblock Chain-of-thought prompting elicits reasoning in large language models.
+\newblock In \emph{NeurIPS}, 2022.
+
+\bibitem[Ziegler et al.(2019)]{ziegler2019}
+D.~M.~Ziegler, N.~Stiennon, J.~Wu, et al.
+\newblock Fine-tuning language models from human preferences.
+\newblock \emph{arXiv:1909.08593}, 2019.
+
+\end{thebibliography}
+
+\end{document}

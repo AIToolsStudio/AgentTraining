@@ -1,0 +1,516 @@
+/root/cuda12.9.bashrc
+/root/custom.bashrc
+Now using node v12.18.3 (npm v6.14.6)
+/root/cuda12.9.bashrc
+/root/custom.bashrc
+Now using node v12.18.3 (npm v6.14.6)
+========================================
+ AFSPO 多模型实验
+ Master: 28.48.54.169  Slave: 28.48.52.49
+ 输出: /group/40000/hakanli/AgentTraining/GFPO改进/outputs/20260416_205824
+========================================
+==============================
+>>> Step 1: 启动 Ray 集群
+  Master: 28.48.54.169
+  Slave:  28.48.52.49
+  Ray Port: 6379  Dashboard: 8265
+==============================
+>>> 清理各节点残留进程和显存...
+0, 0 MiB, 97284 MiB
+1, 0 MiB, 97284 MiB
+2, 0 MiB, 97284 MiB
+3, 0 MiB, 97284 MiB
+4, 0 MiB, 97284 MiB
+5, 0 MiB, 97284 MiB
+6, 0 MiB, 97284 MiB
+7, 0 MiB, 97284 MiB
+  节点 28.48.54.169 清理完成
+0, 0 MiB, 97508 MiB
+1, 0 MiB, 97508 MiB
+2, 0 MiB, 97284 MiB
+3, 0 MiB, 97284 MiB
+4, 0 MiB, 97284 MiB
+5, 0 MiB, 97284 MiB
+6, 0 MiB, 97284 MiB
+7, 0 MiB, 97284 MiB
+  节点 28.48.52.49 清理完成
+>>> 所有节点清理完成，等待 3 秒...
+2026-04-16 20:58:35,659	INFO usage_lib.py:473 -- Usage stats collection is enabled by default without user confirmation because this terminal is detected to be non-interactive. To disable this, add `--disable-usage-stats` to the command that starts the cluster, or run the following command: `ray disable-usage-stats` before starting the cluster. See https://docs.ray.io/en/master/cluster/usage-stats.html for more details.
+2026-04-16 20:58:35,660	INFO scripts.py:936 -- Local node IP: 28.48.54.169
+2026-04-16 20:58:42,325	SUCC scripts.py:975 -- --------------------
+2026-04-16 20:58:42,325	SUCC scripts.py:976 -- Ray runtime started.
+2026-04-16 20:58:42,326	SUCC scripts.py:977 -- --------------------
+2026-04-16 20:58:42,326	INFO scripts.py:979 -- Next steps
+2026-04-16 20:58:42,326	INFO scripts.py:982 -- To add another node to this Ray cluster, run
+2026-04-16 20:58:42,326	INFO scripts.py:985 --   ray start --address='28.48.54.169:6379'
+2026-04-16 20:58:42,326	INFO scripts.py:996 -- To connect to this Ray cluster:
+2026-04-16 20:58:42,327	INFO scripts.py:998 -- import ray
+2026-04-16 20:58:42,327	INFO scripts.py:999 -- ray.init()
+2026-04-16 20:58:42,327	INFO scripts.py:1013 -- To submit a Ray job using the Ray Jobs CLI:
+2026-04-16 20:58:42,327	INFO scripts.py:1014 --   RAY_API_SERVER_ADDRESS='http://127.0.0.1:8265' ray job submit --working-dir . -- python my_script.py
+2026-04-16 20:58:42,327	INFO scripts.py:1023 -- See https://docs.ray.io/en/latest/cluster/running-applications/job-submission/index.html 
+2026-04-16 20:58:42,327	INFO scripts.py:1027 -- for more information on submitting Ray jobs to the Ray cluster.
+2026-04-16 20:58:42,327	INFO scripts.py:1032 -- To terminate the Ray runtime, run
+2026-04-16 20:58:42,328	INFO scripts.py:1033 --   ray stop
+2026-04-16 20:58:42,328	INFO scripts.py:1036 -- To view the status of the cluster, use
+2026-04-16 20:58:42,328	INFO scripts.py:1037 --   ray status
+2026-04-16 20:58:42,328	INFO scripts.py:1041 -- To monitor and debug Ray, view the dashboard at 
+2026-04-16 20:58:42,328	INFO scripts.py:1042 --   127.0.0.1:8265
+2026-04-16 20:58:42,328	INFO scripts.py:1049 -- If connection to the dashboard fails, check your firewall settings and network configuration.
+2026-04-16 20:58:42,328	INFO scripts.py:1155 -- --block
+2026-04-16 20:58:42,328	INFO scripts.py:1156 -- This command will now block forever until terminated by a signal.
+2026-04-16 20:58:42,329	INFO scripts.py:1159 -- Running subprocesses are monitored and a message will be printed if any of them terminate unexpectedly. Subprocesses exit with SIGTERM will be treated as graceful, thus NOT reported.
+2026-04-16 20:58:42,329	INFO scripts.py:1164 -- Process exit logs will be saved to: /tmp/ray/session_2026-04-16_20-58-35_665809_1953097/logs/ray_process_exit.log
+>>> 启动 Slave: 28.48.52.49...
+/root/cuda12.9.bashrc
+/root/custom.bashrc
+Now using node v12.18.3 (npm v6.14.6)
+2026-04-16 20:58:46,955	INFO scripts.py:1124 -- Local node IP: 28.48.52.49
+2026-04-16 20:58:49,321	SUCC scripts.py:1140 -- --------------------
+2026-04-16 20:58:49,321	SUCC scripts.py:1141 -- Ray runtime started.
+2026-04-16 20:58:49,321	SUCC scripts.py:1142 -- --------------------
+2026-04-16 20:58:49,321	INFO scripts.py:1144 -- To terminate the Ray runtime, run
+2026-04-16 20:58:49,321	INFO scripts.py:1145 --   ray stop
+2026-04-16 20:58:49,321	INFO scripts.py:1155 -- --block
+2026-04-16 20:58:49,321	INFO scripts.py:1156 -- This command will now block forever until terminated by a signal.
+2026-04-16 20:58:49,321	INFO scripts.py:1159 -- Running subprocesses are monitored and a message will be printed if any of them terminate unexpectedly. Subprocesses exit with SIGTERM will be treated as graceful, thus NOT reported.
+2026-04-16 20:58:49,321	INFO scripts.py:1164 -- Process exit logs will be saved to: /tmp/ray/session_2026-04-16_20-58-35_665809_1953097/logs/ray_process_exit.log
+>>> 等待 Ray dashboard 就绪 (port 8265)...
+✅ Ray dashboard 已就绪 (尝试 1 次)
+>>> 验证 Ray 集群状态...
+======== Autoscaler status: 2026-04-16 20:58:59.131269 ========
+Node status
+---------------------------------------------------------------
+Active:
+ 1 node_34f2fa7f9987a795aca5af6a5e5e1438773885163b97cdcd29400bb9
+ 1 node_8d06f84fbcd978ad3e0810e269b29bb2780157d85ebe1968b6f910cb
+Pending:
+ (no pending nodes)
+Recent failures:
+ (no failures)
+
+Resources
+---------------------------------------------------------------
+Total Usage:
+ 0.0/128.0 CPU
+ 0.0/16.0 GPU
+ 0B/3.99TiB memory
+ 0B/372.53GiB object_store_memory
+
+From request_resources:
+ (none)
+Pending Demands:
+ (no resource demands)
+✅ Ray 集群启动完成
+
+========================================
+ 开始实验: Qwen3.5-35B
+========================================
+>>> 提交: [35b] B1_GRPO
+    模型: /apdcephfs_sgmy/share_303999818/hunyuan/common/Qwen3.5-35B-A3B
+    config=ppo_trainer, TP=1, PP=1, GBS=128
+  ✅ 已提交: 35b_B1_GRPO  (Job: raysubmit_WF6VPTkhVzMgMhP5)
+  ⏳ 等待完成 (每 2 分钟检查一次)...
+  [20:59:22] 35b_B1_GRPO: 
+  [21:01:23] 35b_B1_GRPO: RUNNING
+  [21:03:24] 35b_B1_GRPO: RUNNING
+  [21:05:25] 35b_B1_GRPO: RUNNING
+  [21:07:26] 35b_B1_GRPO: RUNNING
+  [21:09:27] 35b_B1_GRPO: RUNNING
+  [21:11:28] 35b_B1_GRPO: RUNNING
+  [21:13:29] 35b_B1_GRPO: RUNNING
+  [21:15:30] 35b_B1_GRPO: RUNNING
+  [21:17:31] 35b_B1_GRPO: RUNNING
+  [21:19:32] 35b_B1_GRPO: RUNNING
+  [21:21:33] 35b_B1_GRPO: RUNNING
+  [21:23:34] 35b_B1_GRPO: RUNNING
+  [21:25:35] 35b_B1_GRPO: RUNNING
+  [21:27:36] 35b_B1_GRPO: RUNNING
+  [21:29:37] 35b_B1_GRPO: RUNNING
+  [21:31:38] 35b_B1_GRPO: RUNNING
+  [21:33:39] 35b_B1_GRPO: RUNNING
+  [21:35:40] 35b_B1_GRPO: RUNNING
+  [21:37:41] 35b_B1_GRPO: RUNNING
+  [21:39:42] 35b_B1_GRPO: RUNNING
+  [21:41:43] 35b_B1_GRPO: RUNNING
+  [21:43:44] 35b_B1_GRPO: RUNNING
+  [21:45:46] 35b_B1_GRPO: RUNNING
+  [21:47:48] 35b_B1_GRPO: RUNNING
+  [21:49:50] 35b_B1_GRPO: RUNNING
+  [21:51:52] 35b_B1_GRPO: RUNNING
+  [21:53:54] 35b_B1_GRPO: RUNNING
+  [21:55:56] 35b_B1_GRPO: RUNNING
+  [21:57:58] 35b_B1_GRPO: RUNNING
+  [22:00:01] 35b_B1_GRPO: RUNNING
+  [22:02:03] 35b_B1_GRPO: RUNNING
+  [22:04:05] 35b_B1_GRPO: RUNNING
+  [22:06:07] 35b_B1_GRPO: RUNNING
+  [22:08:10] 35b_B1_GRPO: RUNNING
+  [22:10:12] 35b_B1_GRPO: RUNNING
+  [22:12:14] 35b_B1_GRPO: RUNNING
+  [22:14:16] 35b_B1_GRPO: RUNNING
+  [22:16:18] 35b_B1_GRPO: RUNNING
+  [22:18:20] 35b_B1_GRPO: RUNNING
+  [22:20:22] 35b_B1_GRPO: RUNNING
+  [22:22:24] 35b_B1_GRPO: RUNNING
+  [22:24:26] 35b_B1_GRPO: RUNNING
+  [22:26:28] 35b_B1_GRPO: RUNNING
+  [22:28:30] 35b_B1_GRPO: RUNNING
+  [22:30:32] 35b_B1_GRPO: RUNNING
+  [22:32:34] 35b_B1_GRPO: RUNNING
+  [22:34:36] 35b_B1_GRPO: RUNNING
+  [22:36:39] 35b_B1_GRPO: RUNNING
+  [22:38:41] 35b_B1_GRPO: RUNNING
+  [22:40:43] 35b_B1_GRPO: RUNNING
+  [22:42:45] 35b_B1_GRPO: RUNNING
+  [22:44:47] 35b_B1_GRPO: RUNNING
+  [22:46:49] 35b_B1_GRPO: RUNNING
+  [22:48:52] 35b_B1_GRPO: RUNNING
+  [22:50:54] 35b_B1_GRPO: RUNNING
+  [22:52:56] 35b_B1_GRPO: RUNNING
+  [22:54:58] 35b_B1_GRPO: RUNNING
+  [22:57:00] 35b_B1_GRPO: RUNNING
+  [22:59:02] 35b_B1_GRPO: RUNNING
+  [23:01:04] 35b_B1_GRPO: RUNNING
+  [23:03:07] 35b_B1_GRPO: RUNNING
+  [23:05:09] 35b_B1_GRPO: RUNNING
+  [23:07:11] 35b_B1_GRPO: RUNNING
+  [23:09:13] 35b_B1_GRPO: 
+  [23:11:15] 35b_B1_GRPO: 
+  [23:13:17] 35b_B1_GRPO: 
+  [23:15:19] 35b_B1_GRPO: 
+  [23:17:21] 35b_B1_GRPO: 
+  [23:19:23] 35b_B1_GRPO: 
+  [23:21:25] 35b_B1_GRPO: 
+  [23:23:28] 35b_B1_GRPO: 
+  [23:25:30] 35b_B1_GRPO: 
+  [23:27:32] 35b_B1_GRPO: 
+  [23:29:34] 35b_B1_GRPO: 
+  [23:31:36] 35b_B1_GRPO: 
+  [23:33:39] 35b_B1_GRPO: 
+  [23:35:41] 35b_B1_GRPO: 
+  [23:37:43] 35b_B1_GRPO: 
+  [23:39:45] 35b_B1_GRPO: 
+  [23:41:47] 35b_B1_GRPO: 
+  [23:43:49] 35b_B1_GRPO: 
+  [23:45:51] 35b_B1_GRPO: 
+  [23:47:53] 35b_B1_GRPO: 
+  [23:49:55] 35b_B1_GRPO: 
+  [23:51:57] 35b_B1_GRPO: 
+  [23:53:59] 35b_B1_GRPO: 
+  [23:56:01] 35b_B1_GRPO: 
+  [23:58:04] 35b_B1_GRPO: 
+  [00:00:06] 35b_B1_GRPO: 
+  [00:02:08] 35b_B1_GRPO: 
+  [00:04:10] 35b_B1_GRPO: 
+  [00:06:12] 35b_B1_GRPO: 
+  [00:08:14] 35b_B1_GRPO: 
+  [00:10:16] 35b_B1_GRPO: 
+  [00:12:18] 35b_B1_GRPO: 
+  [00:14:21] 35b_B1_GRPO: 
+  [00:16:23] 35b_B1_GRPO: 
+  [00:18:25] 35b_B1_GRPO: 
+  [00:20:27] 35b_B1_GRPO: 
+  [00:22:29] 35b_B1_GRPO: 
+  [00:24:31] 35b_B1_GRPO: 
+  [00:26:33] 35b_B1_GRPO: 
+  [00:28:35] 35b_B1_GRPO: 
+  [00:30:37] 35b_B1_GRPO: 
+  [00:32:39] 35b_B1_GRPO: 
+  [00:34:41] 35b_B1_GRPO: 
+  [00:36:43] 35b_B1_GRPO: 
+  [00:38:46] 35b_B1_GRPO: 
+  [00:40:48] 35b_B1_GRPO: 
+  [00:42:50] 35b_B1_GRPO: 
+  [00:44:52] 35b_B1_GRPO: 
+  [00:46:54] 35b_B1_GRPO: 
+  [00:48:56] 35b_B1_GRPO: 
+  [00:50:58] 35b_B1_GRPO: 
+  [00:53:00] 35b_B1_GRPO: 
+  [00:55:03] 35b_B1_GRPO: 
+  [00:57:05] 35b_B1_GRPO: 
+  [00:59:07] 35b_B1_GRPO: 
+  [01:01:09] 35b_B1_GRPO: 
+  [01:03:11] 35b_B1_GRPO: 
+  [01:05:13] 35b_B1_GRPO: 
+  [01:07:15] 35b_B1_GRPO: 
+  [01:09:17] 35b_B1_GRPO: 
+  [01:11:20] 35b_B1_GRPO: 
+  [01:13:22] 35b_B1_GRPO: 
+  [01:15:24] 35b_B1_GRPO: 
+  [01:17:26] 35b_B1_GRPO: 
+  [01:19:28] 35b_B1_GRPO: 
+  [01:21:30] 35b_B1_GRPO: 
+  [01:23:32] 35b_B1_GRPO: 
+  [01:25:34] 35b_B1_GRPO: 
+  [01:27:36] 35b_B1_GRPO: 
+  [01:29:38] 35b_B1_GRPO: 
+  [01:31:40] 35b_B1_GRPO: 
+  [01:33:42] 35b_B1_GRPO: 
+  [01:35:44] 35b_B1_GRPO: 
+  [01:37:47] 35b_B1_GRPO: 
+  [01:39:49] 35b_B1_GRPO: 
+  [01:41:51] 35b_B1_GRPO: 
+  [01:43:53] 35b_B1_GRPO: 
+  [01:45:55] 35b_B1_GRPO: 
+  [01:47:57] 35b_B1_GRPO: 
+  [01:49:59] 35b_B1_GRPO: 
+  [01:52:01] 35b_B1_GRPO: 
+  [01:54:04] 35b_B1_GRPO: 
+  [01:56:06] 35b_B1_GRPO: 
+  [01:58:08] 35b_B1_GRPO: 
+  [02:00:10] 35b_B1_GRPO: 
+  [02:02:12] 35b_B1_GRPO: 
+  [02:04:14] 35b_B1_GRPO: 
+  [02:06:16] 35b_B1_GRPO: 
+  [02:08:18] 35b_B1_GRPO: 
+  [02:10:20] 35b_B1_GRPO: 
+  [02:12:22] 35b_B1_GRPO: 
+  [02:14:24] 35b_B1_GRPO: 
+  [02:16:26] 35b_B1_GRPO: 
+  [02:18:28] 35b_B1_GRPO: 
+  [02:20:31] 35b_B1_GRPO: 
+  [02:22:33] 35b_B1_GRPO: 
+  [02:24:35] 35b_B1_GRPO: 
+  [02:26:37] 35b_B1_GRPO: 
+  [02:28:39] 35b_B1_GRPO: 
+  [02:30:41] 35b_B1_GRPO: 
+  [02:32:43] 35b_B1_GRPO: 
+  [02:34:45] 35b_B1_GRPO: 
+  [02:36:47] 35b_B1_GRPO: 
+  [02:38:50] 35b_B1_GRPO: 
+  [02:40:52] 35b_B1_GRPO: 
+  [02:42:54] 35b_B1_GRPO: 
+  [02:44:56] 35b_B1_GRPO: 
+  [02:46:58] 35b_B1_GRPO: 
+  [02:49:00] 35b_B1_GRPO: 
+  [02:51:03] 35b_B1_GRPO: 
+  [02:53:05] 35b_B1_GRPO: 
+  [02:55:07] 35b_B1_GRPO: 
+  [02:57:09] 35b_B1_GRPO: 
+  [02:59:11] 35b_B1_GRPO: 
+  [03:01:13] 35b_B1_GRPO: 
+  [03:03:15] 35b_B1_GRPO: 
+  [03:05:17] 35b_B1_GRPO: 
+  [03:07:20] 35b_B1_GRPO: 
+  [03:09:22] 35b_B1_GRPO: 
+  [03:11:24] 35b_B1_GRPO: 
+  [03:13:26] 35b_B1_GRPO: 
+  [03:15:28] 35b_B1_GRPO: 
+  [03:17:30] 35b_B1_GRPO: 
+  [03:19:32] 35b_B1_GRPO: 
+  [03:21:34] 35b_B1_GRPO: 
+  [03:23:36] 35b_B1_GRPO: 
+  [03:25:38] 35b_B1_GRPO: 
+  [03:27:40] 35b_B1_GRPO: 
+  [03:29:43] 35b_B1_GRPO: 
+  [03:31:45] 35b_B1_GRPO: 
+  [03:33:47] 35b_B1_GRPO: 
+  [03:35:49] 35b_B1_GRPO: 
+  [03:37:51] 35b_B1_GRPO: 
+  [03:39:53] 35b_B1_GRPO: 
+  [03:41:55] 35b_B1_GRPO: 
+  [03:43:57] 35b_B1_GRPO: 
+  [03:45:59] 35b_B1_GRPO: 
+  [03:48:02] 35b_B1_GRPO: 
+  [03:50:04] 35b_B1_GRPO: 
+  [03:52:06] 35b_B1_GRPO: 
+  [03:54:08] 35b_B1_GRPO: 
+  [03:56:10] 35b_B1_GRPO: 
+  [03:58:12] 35b_B1_GRPO: 
+  [04:00:14] 35b_B1_GRPO: 
+  [04:02:16] 35b_B1_GRPO: 
+  [04:04:18] 35b_B1_GRPO: 
+  [04:06:21] 35b_B1_GRPO: 
+  [04:08:23] 35b_B1_GRPO: 
+  [04:10:25] 35b_B1_GRPO: 
+  [04:12:27] 35b_B1_GRPO: 
+  [04:14:29] 35b_B1_GRPO: 
+  [04:16:31] 35b_B1_GRPO: 
+  [04:18:33] 35b_B1_GRPO: 
+  [04:20:35] 35b_B1_GRPO: 
+  [04:22:37] 35b_B1_GRPO: 
+  [04:24:39] 35b_B1_GRPO: 
+  [04:26:41] 35b_B1_GRPO: 
+  [04:28:44] 35b_B1_GRPO: 
+  [04:30:46] 35b_B1_GRPO: 
+  [04:32:48] 35b_B1_GRPO: 
+  [04:34:50] 35b_B1_GRPO: 
+  [04:36:52] 35b_B1_GRPO: 
+  [04:38:54] 35b_B1_GRPO: 
+  [04:40:56] 35b_B1_GRPO: 
+  [04:42:58] 35b_B1_GRPO: 
+  [04:45:00] 35b_B1_GRPO: 
+  [04:47:02] 35b_B1_GRPO: 
+  [04:49:03] 35b_B1_GRPO: 
+  [04:51:04] 35b_B1_GRPO: 
+  [04:53:05] 35b_B1_GRPO: 
+  [04:55:06] 35b_B1_GRPO: 
+  [04:57:08] 35b_B1_GRPO: 
+  [04:59:10] 35b_B1_GRPO: 
+  [05:01:12] 35b_B1_GRPO: 
+  [05:03:15] 35b_B1_GRPO: 
+  [05:05:17] 35b_B1_GRPO: 
+  [05:07:19] 35b_B1_GRPO: 
+  [05:09:21] 35b_B1_GRPO: 
+  [05:11:23] 35b_B1_GRPO: 
+  [05:13:25] 35b_B1_GRPO: 
+  [05:15:27] 35b_B1_GRPO: 
+  [05:17:29] 35b_B1_GRPO: 
+  [05:19:31] 35b_B1_GRPO: 
+  [05:21:33] 35b_B1_GRPO: 
+  [05:23:36] 35b_B1_GRPO: 
+  [05:25:38] 35b_B1_GRPO: 
+  [05:27:40] 35b_B1_GRPO: 
+  [05:29:42] 35b_B1_GRPO: 
+  [05:31:44] 35b_B1_GRPO: 
+  [05:33:46] 35b_B1_GRPO: 
+  [05:35:48] 35b_B1_GRPO: 
+  [05:37:50] 35b_B1_GRPO: 
+  [05:39:52] 35b_B1_GRPO: 
+  [05:41:54] 35b_B1_GRPO: 
+  [05:43:56] 35b_B1_GRPO: 
+  [05:45:58] 35b_B1_GRPO: 
+  [05:48:01] 35b_B1_GRPO: 
+  [05:50:03] 35b_B1_GRPO: 
+  [05:52:05] 35b_B1_GRPO: 
+  [05:54:07] 35b_B1_GRPO: 
+  [05:56:09] 35b_B1_GRPO: 
+  [05:58:11] 35b_B1_GRPO: 
+  [06:00:13] 35b_B1_GRPO: 
+  [06:02:15] 35b_B1_GRPO: 
+  [06:04:18] 35b_B1_GRPO: 
+  [06:06:20] 35b_B1_GRPO: 
+  [06:08:22] 35b_B1_GRPO: 
+  [06:10:24] 35b_B1_GRPO: 
+  [06:12:26] 35b_B1_GRPO: 
+  [06:14:28] 35b_B1_GRPO: 
+  [06:16:30] 35b_B1_GRPO: 
+  [06:18:32] 35b_B1_GRPO: 
+  [06:20:34] 35b_B1_GRPO: 
+  [06:22:36] 35b_B1_GRPO: 
+  [06:24:39] 35b_B1_GRPO: 
+  [06:26:41] 35b_B1_GRPO: 
+  [06:28:43] 35b_B1_GRPO: 
+  [06:30:45] 35b_B1_GRPO: 
+  [06:32:47] 35b_B1_GRPO: 
+  [06:34:49] 35b_B1_GRPO: 
+  [06:36:51] 35b_B1_GRPO: 
+  [06:38:53] 35b_B1_GRPO: 
+  [06:40:55] 35b_B1_GRPO: 
+  [06:42:57] 35b_B1_GRPO: 
+  [06:45:00] 35b_B1_GRPO: 
+  [06:47:02] 35b_B1_GRPO: 
+  [06:49:04] 35b_B1_GRPO: 
+  [06:51:06] 35b_B1_GRPO: 
+  [06:53:08] 35b_B1_GRPO: 
+  [06:55:10] 35b_B1_GRPO: 
+  [06:57:12] 35b_B1_GRPO: 
+  [06:59:14] 35b_B1_GRPO: 
+  [07:01:16] 35b_B1_GRPO: 
+  [07:03:18] 35b_B1_GRPO: 
+  [07:05:20] 35b_B1_GRPO: 
+  [07:07:22] 35b_B1_GRPO: 
+  [07:09:24] 35b_B1_GRPO: 
+  [07:11:27] 35b_B1_GRPO: 
+  [07:13:29] 35b_B1_GRPO: 
+  [07:15:31] 35b_B1_GRPO: 
+  [07:17:33] 35b_B1_GRPO: 
+  [07:19:35] 35b_B1_GRPO: 
+  [07:21:37] 35b_B1_GRPO: 
+  [07:23:39] 35b_B1_GRPO: 
+  [07:25:41] 35b_B1_GRPO: 
+  [07:27:43] 35b_B1_GRPO: 
+  [07:29:45] 35b_B1_GRPO: 
+  [07:31:47] 35b_B1_GRPO: 
+  [07:33:49] 35b_B1_GRPO: 
+  [07:35:51] 35b_B1_GRPO: 
+  [07:37:54] 35b_B1_GRPO: 
+  [07:39:56] 35b_B1_GRPO: 
+  [07:41:58] 35b_B1_GRPO: 
+  [07:44:00] 35b_B1_GRPO: 
+  [07:46:02] 35b_B1_GRPO: 
+  [07:48:04] 35b_B1_GRPO: 
+  [07:50:06] 35b_B1_GRPO: 
+  [07:52:08] 35b_B1_GRPO: 
+  [07:54:10] 35b_B1_GRPO: 
+  [07:56:13] 35b_B1_GRPO: 
+  [07:58:15] 35b_B1_GRPO: 
+  [08:00:17] 35b_B1_GRPO: 
+  [08:02:19] 35b_B1_GRPO: 
+  [08:04:21] 35b_B1_GRPO: 
+  [08:06:23] 35b_B1_GRPO: 
+  [08:08:25] 35b_B1_GRPO: 
+  [08:10:27] 35b_B1_GRPO: 
+  [08:12:29] 35b_B1_GRPO: 
+  [08:14:31] 35b_B1_GRPO: 
+  [08:16:33] 35b_B1_GRPO: 
+  [08:18:35] 35b_B1_GRPO: 
+  [08:20:37] 35b_B1_GRPO: 
+  [08:22:39] 35b_B1_GRPO: 
+  [08:24:41] 35b_B1_GRPO: 
+  [08:26:43] 35b_B1_GRPO: 
+  [08:28:46] 35b_B1_GRPO: 
+  [08:30:48] 35b_B1_GRPO: 
+  [08:32:50] 35b_B1_GRPO: 
+  [08:34:52] 35b_B1_GRPO: 
+  [08:36:54] 35b_B1_GRPO: 
+  [08:38:56] 35b_B1_GRPO: 
+  [08:40:58] 35b_B1_GRPO: 
+  [08:43:00] 35b_B1_GRPO: 
+  [08:45:02] 35b_B1_GRPO: 
+  [08:47:04] 35b_B1_GRPO: 
+  [08:49:06] 35b_B1_GRPO: 
+  [08:51:08] 35b_B1_GRPO: 
+  [08:53:10] 35b_B1_GRPO: 
+  [08:55:13] 35b_B1_GRPO: 
+  [08:57:15] 35b_B1_GRPO: 
+  [08:59:17] 35b_B1_GRPO: 
+  [09:01:19] 35b_B1_GRPO: 
+  [09:03:21] 35b_B1_GRPO: 
+  [09:05:23] 35b_B1_GRPO: 
+  [09:07:26] 35b_B1_GRPO: 
+  [09:09:28] 35b_B1_GRPO: 
+  [09:11:30] 35b_B1_GRPO: 
+  [09:13:32] 35b_B1_GRPO: 
+  [09:15:34] 35b_B1_GRPO: 
+  [09:17:36] 35b_B1_GRPO: 
+  [09:19:38] 35b_B1_GRPO: 
+  [09:21:40] 35b_B1_GRPO: 
+  [09:23:42] 35b_B1_GRPO: 
+  [09:25:44] 35b_B1_GRPO: 
+  [09:27:46] 35b_B1_GRPO: 
+  [09:29:48] 35b_B1_GRPO: 
+  [09:31:50] 35b_B1_GRPO: 
+  [09:33:53] 35b_B1_GRPO: 
+  [09:35:55] 35b_B1_GRPO: 
+  [09:37:57] 35b_B1_GRPO: 
+  [09:39:59] 35b_B1_GRPO: 
+  [09:42:01] 35b_B1_GRPO: 
+  [09:44:03] 35b_B1_GRPO: 
+  [09:46:05] 35b_B1_GRPO: 
+  [09:48:07] 35b_B1_GRPO: 
+  [09:50:10] 35b_B1_GRPO: 
+  [09:52:12] 35b_B1_GRPO: 
+  [09:54:14] 35b_B1_GRPO: 
+  [09:56:16] 35b_B1_GRPO: 
+  [09:58:18] 35b_B1_GRPO: 
+  [10:00:20] 35b_B1_GRPO: 
+  [10:02:22] 35b_B1_GRPO: 
+  [10:04:24] 35b_B1_GRPO: 
+  [10:06:26] 35b_B1_GRPO: 
+  [10:08:28] 35b_B1_GRPO: 
+  [10:10:30] 35b_B1_GRPO: 
+  [10:12:32] 35b_B1_GRPO: 
+  [10:14:35] 35b_B1_GRPO: 
+  [10:16:37] 35b_B1_GRPO: 
+  [10:18:39] 35b_B1_GRPO: 
+  [10:20:41] 35b_B1_GRPO: 
+  [10:22:43] 35b_B1_GRPO: 
+  [10:24:45] 35b_B1_GRPO: 
+  [10:26:48] 35b_B1_GRPO: 
+  [10:28:50] 35b_B1_GRPO: 
+  [10:30:52] 35b_B1_GRPO: 
+  [10:32:54] 35b_B1_GRPO: 
+  [10:34:56] 35b_B1_GRPO: 
+  [10:36:57] 35b_B1_GRPO: 

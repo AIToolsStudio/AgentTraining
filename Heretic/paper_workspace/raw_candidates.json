@@ -1,0 +1,177 @@
+[
+  {
+    "title": "Training language models to follow instructions with human feedback",
+    "query_id": "intro_rlhf",
+    "note": "InstructGPT/RLHF - Ouyang et al 2022"
+  },
+  {
+    "title": "Constitutional AI: Harmlessness from AI Feedback",
+    "query_id": "intro_rlhf",
+    "note": "Constitutional AI - Bai et al 2022"
+  },
+  {
+    "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+    "query_id": "intro_rlhf",
+    "note": "DPO - Rafailov et al 2023"
+  },
+  {
+    "title": "Refusal in Language Models Is Mediated by a Single Direction",
+    "query_id": "intro_refusal",
+    "note": "Arditi et al 2024 - key baseline"
+  },
+  {
+    "title": "Representation Engineering: A Top-Down Approach to AI Transparency",
+    "query_id": "intro_repr_eng",
+    "note": "Zou et al 2023"
+  },
+  {
+    "title": "A Mathematical Framework for Transformer Circuits",
+    "query_id": "intro_linear",
+    "note": "Elhage et al 2021"
+  },
+  {
+    "title": "Toy Models of Superposition",
+    "query_id": "intro_linear",
+    "note": "Elhage et al 2022"
+  },
+  {
+    "title": "Language Models Represent Space and Time",
+    "query_id": "intro_linear",
+    "note": "Gurnee and Tegmark 2023"
+  },
+  {
+    "title": "The Linear Representation Hypothesis and the Geometry of Large Language Models",
+    "query_id": "intro_linear",
+    "note": "Park et al 2023"
+  },
+  {
+    "title": "Learning to Prompt for Vision-Language Models",
+    "query_id": "rw_prompt_coop",
+    "note": "CoOp - Zhou et al 2022"
+  },
+  {
+    "title": "Conditional Prompt Learning for Vision-Language Models",
+    "query_id": "rw_prompt_cocoop",
+    "note": "CoCoOp - Zhou et al 2022"
+  },
+  {
+    "title": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+    "query_id": "rw_prompt_prefix",
+    "note": "Prompt Tuning - Lester et al 2021"
+  },
+  {
+    "title": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+    "query_id": "rw_prompt_prefix",
+    "note": "Prefix Tuning - Li and Liang 2021"
+  },
+  {
+    "title": "GPT Understands, Too",
+    "query_id": "rw_prompt_ptuning",
+    "note": "P-Tuning - Liu et al 2021"
+  },
+  {
+    "title": "Steering GPT-2-XL by Adding an Activation to the Residual Stream",
+    "query_id": "rw_steering",
+    "note": "Activation addition Turner 2023"
+  },
+  {
+    "title": "Activation Addition: Steering Language Models Without Optimization",
+    "query_id": "rw_steering",
+    "note": "steering vectors"
+  },
+  {
+    "title": "Causal Abstractions of Neural Networks",
+    "query_id": "rw_causal",
+    "note": "Geiger et al 2021"
+  },
+  {
+    "title": "Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned",
+    "query_id": "rw_safety",
+    "note": "Ganguli et al 2022"
+  },
+  {
+    "title": "Jailbroken: How Does LLM Safety Training Fail",
+    "query_id": "rw_safety",
+    "note": "Wei et al 2023"
+  },
+  {
+    "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models",
+    "query_id": "rw_safety",
+    "note": "Zou et al 2023 adversarial"
+  },
+  {
+    "title": "Safety-Tuned LLaMAs: Lessons From Improving the Safety of Large Language Models that Follow Instructions",
+    "query_id": "rw_safety",
+    "note": "Bianchi et al 2023"
+  },
+  {
+    "title": "A Simple Framework for Contrastive Learning of Visual Representations",
+    "query_id": "rw_contrastive",
+    "note": "SimCLR - Chen et al 2020"
+  },
+  {
+    "title": "Supervised Contrastive Learning",
+    "query_id": "rw_contrastive",
+    "note": "Khosla et al 2020"
+  },
+  {
+    "title": "Linear Discriminant Analysis: A Detailed Tutorial",
+    "query_id": "rw_fisher",
+    "note": "LDA overview"
+  },
+  {
+    "title": "Attention Is All You Need",
+    "query_id": "rw_arch",
+    "note": "Vaswani et al 2017"
+  },
+  {
+    "title": "Language Models are Few-Shot Learners",
+    "query_id": "rw_arch",
+    "note": "GPT-3 Brown et al 2020"
+  },
+  {
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "query_id": "rw_arch",
+    "note": "Touvron et al 2023"
+  },
+  {
+    "title": "Qwen Technical Report",
+    "query_id": "rw_arch",
+    "note": "Qwen model"
+  },
+  {
+    "title": "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small",
+    "query_id": "rw_interp",
+    "note": "Wang et al 2022"
+  },
+  {
+    "title": "Towards Automated Circuit Discovery for Mechanistic Interpretability",
+    "query_id": "rw_interp",
+    "note": "Conmy et al 2023"
+  },
+  {
+    "title": "Emergent Linear Representations in World Models of Self-Predicting Sequence Models",
+    "query_id": "rw_interp",
+    "note": "Nanda et al 2023"
+  },
+  {
+    "title": "Dimensionality Reduction by Learning an Invariant Mapping",
+    "query_id": "rw_dim_red",
+    "note": "Hadsell et al 2006"
+  },
+  {
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "query_id": "rw_peft",
+    "note": "Hu et al 2021"
+  },
+  {
+    "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "query_id": "rw_llama2",
+    "note": "Touvron et al 2023 llama2"
+  },
+  {
+    "title": "Fine-tuning Aligned Language Models Compromises Safety Even When Users Are Not Malicious",
+    "query_id": "rw_safety_ft",
+    "note": "Yang et al 2023"
+  }
+]

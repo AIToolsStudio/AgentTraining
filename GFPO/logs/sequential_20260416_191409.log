@@ -1,0 +1,132 @@
+/root/cuda12.9.bashrc
+/root/custom.bashrc
+Now using node v12.18.3 (npm v6.14.6)
+/root/cuda12.9.bashrc
+/root/custom.bashrc
+Now using node v12.18.3 (npm v6.14.6)
+========================================
+ AFSPO 多模型实验
+ Master: 28.48.54.169  Slave: 28.48.52.49
+ 输出: /group/40000/hakanli/AgentTraining/GFPO改进/outputs/20260416_191412
+========================================
+==============================
+>>> Step 1: 启动 Ray 集群
+  Master: 28.48.54.169
+  Slave:  28.48.52.49
+  Ray Port: 6379  Dashboard: 8265
+==============================
+>>> 清理各节点残留进程和显存...
+0, 0 MiB, 97284 MiB
+1, 0 MiB, 97284 MiB
+2, 0 MiB, 97284 MiB
+3, 0 MiB, 97284 MiB
+4, 0 MiB, 97284 MiB
+5, 0 MiB, 97284 MiB
+6, 0 MiB, 97284 MiB
+7, 0 MiB, 97284 MiB
+  节点 28.48.54.169 清理完成
+0, 0 MiB, 97508 MiB
+1, 0 MiB, 97508 MiB
+2, 0 MiB, 97284 MiB
+3, 0 MiB, 97284 MiB
+4, 0 MiB, 97284 MiB
+5, 0 MiB, 97284 MiB
+6, 0 MiB, 97284 MiB
+7, 0 MiB, 97284 MiB
+  节点 28.48.52.49 清理完成
+>>> 所有节点清理完成，等待 3 秒...
+2026-04-16 19:14:23,220	INFO usage_lib.py:473 -- Usage stats collection is enabled by default without user confirmation because this terminal is detected to be non-interactive. To disable this, add `--disable-usage-stats` to the command that starts the cluster, or run the following command: `ray disable-usage-stats` before starting the cluster. See https://docs.ray.io/en/master/cluster/usage-stats.html for more details.
+2026-04-16 19:14:23,221	INFO scripts.py:936 -- Local node IP: 28.48.54.169
+2026-04-16 19:14:29,906	SUCC scripts.py:975 -- --------------------
+2026-04-16 19:14:29,906	SUCC scripts.py:976 -- Ray runtime started.
+2026-04-16 19:14:29,907	SUCC scripts.py:977 -- --------------------
+2026-04-16 19:14:29,907	INFO scripts.py:979 -- Next steps
+2026-04-16 19:14:29,907	INFO scripts.py:982 -- To add another node to this Ray cluster, run
+2026-04-16 19:14:29,907	INFO scripts.py:985 --   ray start --address='28.48.54.169:6379'
+2026-04-16 19:14:29,907	INFO scripts.py:996 -- To connect to this Ray cluster:
+2026-04-16 19:14:29,907	INFO scripts.py:998 -- import ray
+2026-04-16 19:14:29,908	INFO scripts.py:999 -- ray.init()
+2026-04-16 19:14:29,908	INFO scripts.py:1013 -- To submit a Ray job using the Ray Jobs CLI:
+2026-04-16 19:14:29,908	INFO scripts.py:1014 --   RAY_API_SERVER_ADDRESS='http://127.0.0.1:8265' ray job submit --working-dir . -- python my_script.py
+2026-04-16 19:14:29,908	INFO scripts.py:1023 -- See https://docs.ray.io/en/latest/cluster/running-applications/job-submission/index.html 
+2026-04-16 19:14:29,908	INFO scripts.py:1027 -- for more information on submitting Ray jobs to the Ray cluster.
+2026-04-16 19:14:29,908	INFO scripts.py:1032 -- To terminate the Ray runtime, run
+2026-04-16 19:14:29,908	INFO scripts.py:1033 --   ray stop
+2026-04-16 19:14:29,908	INFO scripts.py:1036 -- To view the status of the cluster, use
+2026-04-16 19:14:29,908	INFO scripts.py:1037 --   ray status
+2026-04-16 19:14:29,909	INFO scripts.py:1041 -- To monitor and debug Ray, view the dashboard at 
+2026-04-16 19:14:29,909	INFO scripts.py:1042 --   127.0.0.1:8265
+2026-04-16 19:14:29,909	INFO scripts.py:1049 -- If connection to the dashboard fails, check your firewall settings and network configuration.
+2026-04-16 19:14:29,909	INFO scripts.py:1155 -- --block
+2026-04-16 19:14:29,909	INFO scripts.py:1156 -- This command will now block forever until terminated by a signal.
+2026-04-16 19:14:29,909	INFO scripts.py:1159 -- Running subprocesses are monitored and a message will be printed if any of them terminate unexpectedly. Subprocesses exit with SIGTERM will be treated as graceful, thus NOT reported.
+2026-04-16 19:14:29,909	INFO scripts.py:1164 -- Process exit logs will be saved to: /tmp/ray/session_2026-04-16_19-14-23_227018_1539067/logs/ray_process_exit.log
+>>> 启动 Slave: 28.48.52.49...
+/root/cuda12.9.bashrc
+/root/custom.bashrc
+Now using node v12.18.3 (npm v6.14.6)
+2026-04-16 19:14:34,522	INFO scripts.py:1124 -- Local node IP: 28.48.52.49
+2026-04-16 19:14:36,883	SUCC scripts.py:1140 -- --------------------
+2026-04-16 19:14:36,883	SUCC scripts.py:1141 -- Ray runtime started.
+2026-04-16 19:14:36,883	SUCC scripts.py:1142 -- --------------------
+2026-04-16 19:14:36,883	INFO scripts.py:1144 -- To terminate the Ray runtime, run
+2026-04-16 19:14:36,883	INFO scripts.py:1145 --   ray stop
+2026-04-16 19:14:36,883	INFO scripts.py:1155 -- --block
+2026-04-16 19:14:36,883	INFO scripts.py:1156 -- This command will now block forever until terminated by a signal.
+2026-04-16 19:14:36,883	INFO scripts.py:1159 -- Running subprocesses are monitored and a message will be printed if any of them terminate unexpectedly. Subprocesses exit with SIGTERM will be treated as graceful, thus NOT reported.
+2026-04-16 19:14:36,883	INFO scripts.py:1164 -- Process exit logs will be saved to: /tmp/ray/session_2026-04-16_19-14-23_227018_1539067/logs/ray_process_exit.log
+>>> 等待 Ray dashboard 就绪 (port 8265)...
+✅ Ray dashboard 已就绪 (尝试 1 次)
+>>> 验证 Ray 集群状态...
+======== Autoscaler status: 2026-04-16 19:14:46.681363 ========
+Node status
+---------------------------------------------------------------
+Active:
+ 1 node_1acc281c5d0e6f43c97c9e93385ae9edf8ae1b26107de97f8bd27ca2
+ 1 node_03125ac9be0dbb5354f2cdf4144878ed36d5d2410883b38d079ae5bc
+Pending:
+ (no pending nodes)
+Recent failures:
+ (no failures)
+
+Resources
+---------------------------------------------------------------
+Total Usage:
+ 0.0/128.0 CPU
+ 0.0/16.0 GPU
+ 0B/3.99TiB memory
+ 0B/372.53GiB object_store_memory
+
+From request_resources:
+ (none)
+Pending Demands:
+ (no resource demands)
+✅ Ray 集群启动完成
+
+========================================
+ 开始实验: Qwen3.5-35B
+========================================
+>>> 提交: [35b] B1_GRPO
+    模型: /apdcephfs_sgmy/share_303999818/hunyuan/common/Qwen3.5-35B-A3B
+    config=ppo_trainer, TP=1, PP=1, GBS=64
+  ✅ 已提交: 35b_B1_GRPO  (Job: raysubmit_yxFrWw4BUDx9vKBc)
+  ⏳ 等待完成 (每 2 分钟检查一次)...
+  [19:14:55] 35b_B1_GRPO: 
+  [19:16:56] 35b_B1_GRPO: RUNNING
+  [19:18:57] 35b_B1_GRPO: RUNNING
+  [19:20:58] 35b_B1_GRPO: RUNNING
+  [19:22:59] 35b_B1_GRPO: RUNNING
+  [19:25:00] 35b_B1_GRPO: RUNNING
+  [19:27:01] 35b_B1_GRPO: RUNNING
+  [19:29:02] 35b_B1_GRPO: RUNNING
+  [19:31:03] 35b_B1_GRPO: RUNNING
+  [19:33:05] 35b_B1_GRPO: RUNNING
+  [19:35:08] 35b_B1_GRPO: RUNNING
+  [19:37:10] 35b_B1_GRPO: RUNNING
+  [19:39:12] 35b_B1_GRPO: RUNNING
+  [19:41:14] 35b_B1_GRPO: RUNNING
+  [19:43:16] 35b_B1_GRPO: RUNNING
+  [19:45:18] 35b_B1_GRPO: RUNNING
+  [19:47:20] 35b_B1_GRPO: 
+  [19:49:23] 35b_B1_GRPO: 
+  [19:51:25] 35b_B1_GRPO: 
